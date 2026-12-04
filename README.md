@@ -26,6 +26,7 @@ It scored 72.02 on the Korean Jev Decision Index v0.2 (82,452 items, official `s
 - **Result**: 72.02 on the Korean Jev Decision Index v0.2. Paired cluster bootstrap on the pre-temperature version (70.60, same argmax): +4.39 over its base model Adjudex-4B v7 (95% interval +3.40 to +5.44) and +6.71 over the next Korean model nari-decision-9b (95% interval +5.51 to +7.83).
 - **English kept**: 192 vs 192 on the 231 public JevBench items, -0.76 points on a 656-item English policy dev set, against the base model.
 - **Known weaknesses**: toxicity rating (RTP-LX) accuracy fell from 44.4 to 39.0; KMMLU accuracy fell from 59.7 to 59.2; image judgment has not been scored on a Korean benchmark yet.
+- **Use cases**: reranking embedding-search candidates, RAG answerability checks, ontology relation choice and wiki duplicate detection. The retrieval area (MIRACL Korean) of the Korean benchmark rose from 56.74 (base) to 67.92. See `examples/rerank.py`.
 - **Reproduce**: predictions of all 14 compared models (item ids and probabilities only) and official `score.py` outputs are in https://github.com/hdatf-admin/hdatf-Decision-4B-ko-v1 under `eval/`.
 - **How**: Adjudex-4B v7 (Qwen3.5-4B base) + three LoRA rank-16 runs (seeds 21, 22, 23) on Korean decision data, averaged and merged; probability temperature 2.5324. Serve it with the original code in `source/src/autojev`.
 - **License**: Apache 2.0 with the base model NOTICE. Training data licenses are listed below; no training text is included in this repository.
@@ -95,6 +96,31 @@ It scored 72.02 on the Korean Jev Decision Index v0.2 (82,452 items, official `s
 - 온도(2.5324)는 개발용 독성 자료(BEEP, 시험과 다른 출처)로 선정했습니다. 다만 이 작업은 시험의 RTP-LX 값 0.0을 확인한 뒤 시작했습니다.
 - KMMLU 정확도는 59.7에서 59.2로 0.5 하락했습니다.
 - 그림 입력에는 출발 모델의 그림 인코더를 그대로 사용합니다(텐서 297개 해시 일치). 그림 판단의 한국어 시험 점수는 아직 측정하지 않았습니다.
+
+## 쓰임새: 데이터 온톨로지, 위키, 임베딩 검색
+
+이 모델은 보기 가운데 하나를 고르고 확률을 내기 때문에 지식 관리 작업에도 그대로 쓸 수 있습니다.
+
+- 임베딩 검색 결과 다시 고르기: 벡터 검색이나 BM25가 뽑은 후보 문서를 보기로 넣으면, 질문에 가장 잘 답하는 문서에 높은 확률을 줍니다.
+- 답할 수 있는 문서인지 거르기: RAG에서 답을 만들기 전에 찾은 문서만으로 답할 수 있는지 예와 아니오로 묻습니다.
+- 온톨로지 관계 고르기: 두 개체 사이의 관계(부분, 같음, 종류, 없음 같은 관계 보기)를 고릅니다.
+- 위키 중복 문서 찾기: 두 문서가 같은 대상을 설명하는지 예와 아니오로 묻습니다.
+
+근거: 한국어 결정 시험의 검색 영역(MIRACL 한국어) 점수가 출발 모델 56.74에서 67.92로 11.18 올랐습니다.
+
+아래는 공장 설비 예시 문장 7개를 이 모델에 직접 물어 받은 확률입니다. 시험 문항이 아니라 직접 만든 예시이며, 2026-12-04에 B200 1/7 조각에서 측정했습니다(판정 한 번에 77ms에서 319ms가 걸렸습니다).
+
+| 쓰임새 | 물은 것 | 모델이 고른 답 |
+|---|---|---|
+| 검색 결과 다시 고르기 | "압출기 온도가 기준보다 높을 때 어떻게 해야 하나요?"에 맞는 문서(후보 4개) | 온도 이상 대응 문서 0.932, 정기 점검 0.029, 센서 교체 0.022, 사출기 금형 온도 0.016 |
+| 답할 수 있는 문서인지 | 온도 이상 대응 문서로 답할 수 있나 | 예 0.860 |
+| 답할 수 있는 문서인지 | 사출기 금형 온도 문서로 답할 수 있나 | 아니오 0.935 |
+| 온톨로지 관계 | 'TT-301'(배럴에 붙은 온도 센서)과 '압출기 3호기' | 부분 0.771 |
+| 온톨로지 관계 | '압출기 3호기'와 '단축 압출기' | 종류 0.778 |
+| 위키 중복 문서 | '압출기 3호기' 문서와 'EXT-03' 문서(같은 설비) | 예 0.904 |
+| 위키 중복 문서 | '압출기 3호기' 문서와 '사출기 5호기' 문서 | 아니오 0.947 |
+
+검색 결과 재선택과 답변 가능한 문서 필터링을 `examples/rerank.py`에 함수로 구현했습니다.
 
 ## 학습 방법
 
