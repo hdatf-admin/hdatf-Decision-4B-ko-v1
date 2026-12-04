@@ -19,6 +19,17 @@
 A 4B decision model tuned for Korean. Given a situation (text, up to 4 images) and options, it returns a probability for each option.
 It scored 72.02 on the Korean Jev Decision Index v0.2 (82,452 items, official `score.py`, self-measured), the highest among the 10 Korean public decision models we measured under the same conditions.
 
+## English summary
+
+- **What it is**: a Korean decision model (choice, yes/no, rating) by HDATF. It does not generate text; it returns one probability per option, so it fits routing, triage, grading, moderation and LLM-as-a-judge style checks in Korean.
+- **Input**: a situation as text and up to 4 images (PNG, JPEG, WEBP), plus a question of type `choice` (up to 255 options), `noul` (yes/no) or `score` (2 to 10 levels).
+- **Result**: 72.02 on the Korean Jev Decision Index v0.2. Paired cluster bootstrap on the pre-temperature version (70.60, same argmax): +4.39 over its base model Adjudex-4B v7 (95% interval +3.40 to +5.44) and +6.71 over the next Korean model nari-decision-9b (95% interval +5.51 to +7.83).
+- **English kept**: 192 vs 192 on the 231 public JevBench items, -0.76 points on a 656-item English policy dev set, against the base model.
+- **Known weaknesses**: toxicity rating (RTP-LX) accuracy fell from 44.4 to 39.0; KMMLU accuracy fell from 59.7 to 59.2; image judgment has not been scored on a Korean benchmark yet.
+- **Reproduce**: predictions of all 14 compared models (item ids and probabilities only) and official `score.py` outputs are in https://github.com/hdatf-admin/hdatf-Decision-4B-ko-v1 under `eval/`.
+- **How**: Adjudex-4B v7 (Qwen3.5-4B base) + three LoRA rank-16 runs (seeds 21, 22, 23) on Korean decision data, averaged and merged; probability temperature 2.5324. Serve it with the original code in `source/src/autojev`.
+- **License**: Apache 2.0 with the base model NOTICE. Training data licenses are listed below; no training text is included in this repository.
+
 ## 한국어 결정 시험 점수
 
 <p align="center"><img src="assets/scoreboard.svg" width="100%" alt="HDATF scoreboard"></p>
@@ -148,5 +159,17 @@ AUTOJEV_CHECKPOINT=<이 저장소를 받은 폴더> AUTOJEV_HOST=127.0.0.1 PORT=
 
 - HDATF(현대에이티에프) LabChin이 만들었습니다.
 - 전남테크노파크 GPU 지원 사업의 B200 GPU로 학습하고 평가했습니다.
+
+## 인용 / Citation
+
+```bibtex
+@misc{hdatf2026decision4bko,
+  title        = {hdatf-Decision-4B-ko-v1: a Korean decision model},
+  author       = {{HDATF}},
+  year         = {2026},
+  howpublished = {\url{https://huggingface.co/Hdatf/hdatf-Decision-4B-ko-v1}},
+  note         = {Code and evaluation files: https://github.com/hdatf-admin/hdatf-Decision-4B-ko-v1}
+}
+```
 
 <p align="center"><img src="assets/footer.svg" width="100%" alt="Built by HDATF"></p>

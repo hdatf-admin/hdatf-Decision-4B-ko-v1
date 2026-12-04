@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this model, please cite it as below."
+title: "hdatf-Decision-4B-ko-v1: a Korean decision model"
+authors:
+  - name: "HDATF"
+date-released: 2026-12-04
+license: Apache-2.0
+url: "https://huggingface.co/Hdatf/hdatf-Decision-4B-ko-v1"
+repository-code: "https://github.com/hdatf-admin/hdatf-Decision-4B-ko-v1"
+keywords:
+  - korean
+  - decision model
+  - llm-as-a-judge
+  - multiple-choice
+  - Korean Jev Decision Index
+  - HDATF
