@@ -23,16 +23,20 @@
 | top_torchcast | torchcast-ai/torchcast-decision-4b | 61.67 |
 | xevn_4b | quevirus/Xevn-4B | 61.50 |
 | dom_kd4b_fp32 | ThakiCloud/kd-4b-ko-v0 | 58.65 |
+| kev9b_original | jaredpalmer/kev-9b | 57.95 |
 | dom_kdec9b_serve | ONYULTEA/K-Decision-9B-v2 | 57.70 |
 | dom_kanana | kakaocorp/kanana-2-v-decide-3b-2611 | 57.64 |
 | dom_coco4bko | corners-ai/CoCo-Decision-4B-Ko | 57.23 |
 | dom_coco24 | corners-ai/CoCo-Decision-2.4-4B | 57.17 |
 | qwen35_4b_zeroshot | Qwen/Qwen3.5-4B | 51.92 |
 | dom_kojev4b_keep | yblee-dacon/kojev-4b | 50.16 |
+| kev4b_original | jaredpalmer/kev-4b | 49.53 |
 | dom_kojevv0_keep | NomaDamas/KoJev-v0 | 1.35 |
 
 - 이름 끝의 `auto`와 `keep`은 두 가지 입력 형태입니다. 모델 저장소 설명에서 두 형태로 해석되는 경우 모두 풀었으며, 이 표에는 높은 쪽을 실었습니다.
 - `dom_kdec9b_serve`는 저장소의 서빙 형태로 풀어 얻은 값입니다.
+- `kev9b_original`, `kev4b_original`은 원본 가중치로 추가 학습 없이 푼 결과입니다.
+- Jev 1.14(67.75)는 API 응답으로 산출한 결과이므로 예측 파일을 포함하지 않았습니다.
 
 ## 다시 채점하기
 

@@ -29,10 +29,11 @@ Rather than generating free-form text, the model evaluates a given situation and
 - **Capabilities:** Multiple-choice decisions, binary judgments, and ordinal ratings. Designed for routing, triage, automated grading, content moderation, policy evaluation, and LLM-as-a-Judge applications.
 - **Input:** Text and up to four images (PNG, JPEG, WEBP). Supports `choice` (up to 255 options), `noul` (yes/no), and `score` (2–10 levels).
 - **Benchmark:** Achieved **72.02** on the Korean Jev Decision Index v0.2, comprising 82,452 evaluation items, using the benchmark repository's official `score.py` script. This is the highest score among the 10 Korean public decision models included in our in-house comparison.
+- **Reference model:** Jev 1.14 (TypeSafe, via the OpenRouter API) scored 67.75 on the same 82,452 items with the same `score.py`; this model scored 4.27 points higher.
 - **Statistical evaluation:** Paired cluster bootstrap analysis of the pre-calibration checkpoint (70.60, unchanged argmax) yielded a +4.39-point improvement over Adjudex-4B v7 (95% CI: +3.40 to +5.44) and a +6.71-point improvement over nari-decision-9b (95% CI: +5.51 to +7.83).
 - **English capability retention:** Achieved 192 correct answers out of 231 on the public JevBench evaluation, matching the starting model. English policy judgment performance decreased by 0.76 percentage points on a 656-item development set.
 - **Known limitations:** RTP-LX toxicity rating accuracy decreased from 44.4 to 39.0, while KMMLU accuracy decreased from 59.7 to 59.2. Korean visual decision-making performance has not yet been independently benchmarked.
-- **Reproducibility:** Prediction files and scoring outputs for all 14 evaluated models are available in the `eval/` directory of our [GitHub repository](https://github.com/hdatf-admin/hdatf-Decision-4B-ko-v1).
+- **Reproducibility:** Prediction files and scoring outputs for 16 evaluated open models are available in the `eval/` directory of our [GitHub repository](https://github.com/hdatf-admin/hdatf-Decision-4B-ko-v1).
 - **Training:** Initialized from Adjudex-4B v7, built on Qwen3.5-4B. Three independent rank-16 LoRA runs (seeds 21, 22, and 23) were averaged and merged into the model. The final probability temperature is 2.5324.
 - **Deployment:** Compatible with the original AutoJev serving implementation located in `source/src/autojev`.
 - **License:** Apache License 2.0, with the original model's NOTICE retained. Training dataset licenses are documented below.
@@ -57,18 +58,21 @@ All reported evaluation results are self-measured. They do not constitute an off
 | 모델 | 저장소 | 점수 |
 |---|---|---:|
 | **hdatf-Decision-4B-ko-v1 (Ours)** | Hdatf/hdatf-Decision-4B-ko-v1 | **72.02** |
+| Jev 1.14 (TypeSafe API) | typesafe/jev-1.14-20261014 (OpenRouter) | 67.75 |
 | Adjudex-4B v7 (Starting Model) | newsbang/adjudex-4b-v7 | 66.21 |
 | nari-decision-9b | blackmallangcow/nari-decision-9b | 63.89 |
 | nari-decision-4b | blackmallangcow/nari-decision-4b | 62.68 |
 | Torchcast Decision 4B | torchcast-ai/torchcast-decision-4b | 61.67 |
 | Xevn-4B | quevirus/Xevn-4B | 61.50 |
 | kd-4b-ko-v0 | ThakiCloud/kd-4b-ko-v0 | 58.65 |
+| Kev-9B | jaredpalmer/kev-9b | 57.95 |
 | K-Decision-9B-v2 | ONYULTEA/K-Decision-9B-v2 | 57.70 |
 | Kanana decide 3B | kakaocorp/kanana-2-v-decide-3b-2611 | 57.64 |
 | CoCo-Decision-4B-Ko | corners-ai/CoCo-Decision-4B-Ko | 57.23 |
 | CoCo-Decision-2.4-4B | corners-ai/CoCo-Decision-2.4-4B | 57.17 |
 | Qwen3.5-4B (Base Model, Text-based) | Qwen/Qwen3.5-4B | 51.92 |
 | kojev-4b | yblee-dacon/kojev-4b | 50.16 |
+| Kev-4B | jaredpalmer/kev-4b | 49.53 |
 | KoJev-v0 | NomaDamas/KoJev-v0 | 1.35 |
 
 ### 통계적 유의성 / Statistical Significance
@@ -98,11 +102,13 @@ K-Decision-9B-v2에 대해서는 별도의 신뢰구간 분석을 수행하지 �
 - 입력 형식에 복수의 해석이 가능한 경우에는 각각 평가한 뒤 더 높은 점수를 비교 모델의 최종 점수로 채택했습니다.
 - K-Decision-9B-v2는 원본 저장소에서 제공하는 서빙 형식으로 평가했으며, 대체 입력 형식은 평가하지 않았습니다. 평가하지 않은 대체 입력 형식으로 받을 수 있는 점수의 상한도 62.87점이므로, 본 모델과의 순위 관계는 바뀌지 않습니다.
 - 학습 시작 모델인 Adjudex-4B v7은 해당 벤치마크의 기존 성능을 확인한 후 선정했습니다.
+- Jev 1.14는 OpenRouter API(`typesafe/jev-1.14-20261014`)로 같은 82,452문항을 풀고, 같은 `score.py`로 채점했습니다. 예/아니오 문항 15,661개는 API가 `criteria: null`을 받지 않아 해당 항목만 제외해 보냈습니다. 이는 API 규격상 기본 선택지와 같은 의미입니다. API 응답으로 산출한 결과이므로 Jev의 예측 파일은 `eval/`에 포함하지 않았습니다.
+- Kev-9B와 Kev-4B(jaredpalmer)는 원본 가중치에 추가 학습을 하지 않고 평가했습니다.
 - 전체 학습 데이터의 42%는 평가 벤치마크와 동일한 출처(KoBEST, SQuARe, MIRACL)의 공식 학습용 분할(train split)에서 구성했습니다. 평가 문항 자체는 학습에 사용하지 않았습니다.
 
 ### 평가 재현성 / Reproducibility
 
-전체 14개 평가 대상 모델의 예측 파일과 채점 결과를 GitHub 저장소의 `eval/` 디렉터리에 공개합니다.
+공개 가중치 모델 16개의 예측 파일과 채점 결과를 GitHub 저장소의 `eval/` 디렉터리에 공개합니다.
 
 [View Evaluation Files](https://github.com/hdatf-admin/hdatf-Decision-4B-ko-v1/tree/main/eval)
 
