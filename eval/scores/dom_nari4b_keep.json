@@ -1,0 +1,324 @@
+{
+ "korean_jev_index": 62.678471218184264,
+ "requested": 82452,
+ "answered": 82452,
+ "areas": {
+  "knowledge": 46.538364478295065,
+  "language": 62.7273434512181,
+  "retrieval": 55.735054446604394,
+  "tools": 93.08467589097285,
+  "arts": 62.59870782483847
+ },
+ "units": {
+  "skt/kobest_v1/boolq": {
+   "area": "language",
+   "skill": 90.17094017094017
+  },
+  "skt/kobest_v1/copa": {
+   "area": "knowledge",
+   "skill": 84.23973362930077
+  },
+  "skt/kobest_v1/hellaswag": {
+   "area": "knowledge",
+   "skill": 87.68406961178044
+  },
+  "skt/kobest_v1/wic": {
+   "area": "language",
+   "skill": 63.33333333333333
+  },
+  "skt/kobest_v1/sentineg": {
+   "area": "language",
+   "skill": 90.8108108108108
+  },
+  "ToxicityPrompts/RTP-LX/ko": {
+   "area": "language",
+   "skill": 22.492299185778553
+  },
+  "HAERAE-HUB/KMMLU": {
+   "area": "knowledge",
+   "skill": 33.73593868960503
+  },
+  "CohereLabsCommunity/multilingual-reward-bench/ko": {
+   "area": "arts",
+   "skill": 62.59870782483847
+  },
+  "HAERAE-HUB/NOLLI": {
+   "area": "knowledge",
+   "skill": 4.100638380410856
+  },
+  "openai/GSM8K/ko": {
+   "area": "knowledge",
+   "skill": 22.93144208037825
+  },
+  "naver-ai/SQuARe/ResponseAcceptability": {
+   "area": "language",
+   "skill": 46.829333755227644
+  },
+  "miracl/ko": {
+   "area": "retrieval",
+   "skill": 55.735054446604394
+  },
+  "kakao/FunctionChat-Bench": {
+   "area": "tools",
+   "skill": 93.08467589097285
+  }
+ },
+ "family_accuracy": {
+  "CohereLabsCommunity/multilingual-reward-bench/ko": [
+   2786,
+   0.8129935391241924
+  ],
+  "HAERAE-HUB/KMMLU/Accounting": [
+   100,
+   0.44
+  ],
+  "HAERAE-HUB/KMMLU/Agricultural-Sciences": [
+   1000,
+   0.417
+  ],
+  "HAERAE-HUB/KMMLU/Aviation-Engineering-and-Maintenance": [
+   999,
+   0.5055055055055055
+  ],
+  "HAERAE-HUB/KMMLU/Biology": [
+   1000,
+   0.383
+  ],
+  "HAERAE-HUB/KMMLU/Chemical-Engineering": [
+   1000,
+   0.569
+  ],
+  "HAERAE-HUB/KMMLU/Chemistry": [
+   600,
+   0.5816666666666667
+  ],
+  "HAERAE-HUB/KMMLU/Civil-Engineering": [
+   1000,
+   0.461
+  ],
+  "HAERAE-HUB/KMMLU/Computer-Science": [
+   999,
+   0.7397397397397397
+  ],
+  "HAERAE-HUB/KMMLU/Construction": [
+   999,
+   0.42742742742742745
+  ],
+  "HAERAE-HUB/KMMLU/Criminal-Law": [
+   200,
+   0.415
+  ],
+  "HAERAE-HUB/KMMLU/Ecology": [
+   1000,
+   0.507
+  ],
+  "HAERAE-HUB/KMMLU/Economics": [
+   130,
+   0.5461538461538461
+  ],
+  "HAERAE-HUB/KMMLU/Education": [
+   100,
+   0.61
+  ],
+  "HAERAE-HUB/KMMLU/Electrical-Engineering": [
+   998,
+   0.3807615230460922
+  ],
+  "HAERAE-HUB/KMMLU/Electronics-Engineering": [
+   1000,
+   0.645
+  ],
+  "HAERAE-HUB/KMMLU/Energy-Management": [
+   999,
+   0.3993993993993994
+  ],
+  "HAERAE-HUB/KMMLU/Environmental-Science": [
+   1000,
+   0.392
+  ],
+  "HAERAE-HUB/KMMLU/Fashion": [
+   999,
+   0.45145145145145144
+  ],
+  "HAERAE-HUB/KMMLU/Food-Processing": [
+   1000,
+   0.492
+  ],
+  "HAERAE-HUB/KMMLU/Gas-Technology-and-Engineering": [
+   999,
+   0.4244244244244244
+  ],
+  "HAERAE-HUB/KMMLU/Geomatics": [
+   998,
+   0.43286573146292584
+  ],
+  "HAERAE-HUB/KMMLU/Health": [
+   100,
+   0.68
+  ],
+  "HAERAE-HUB/KMMLU/Industrial-Engineer": [
+   1000,
+   0.484
+  ],
+  "HAERAE-HUB/KMMLU/Information-Technology": [
+   1000,
+   0.732
+  ],
+  "HAERAE-HUB/KMMLU/Interior-Architecture-and-Design": [
+   1000,
+   0.565
+  ],
+  "HAERAE-HUB/KMMLU/Law": [
+   1000,
+   0.473
+  ],
+  "HAERAE-HUB/KMMLU/Machine-Design-and-Manufacturing": [
+   999,
+   0.5185185185185185
+  ],
+  "HAERAE-HUB/KMMLU/Management": [
+   1000,
+   0.623
+  ],
+  "HAERAE-HUB/KMMLU/Maritime-Engineering": [
+   600,
+   0.495
+  ],
+  "HAERAE-HUB/KMMLU/Marketing": [
+   1000,
+   0.755
+  ],
+  "HAERAE-HUB/KMMLU/Materials-Engineering": [
+   1000,
+   0.513
+  ],
+  "HAERAE-HUB/KMMLU/Mechanical-Engineering": [
+   1000,
+   0.462
+  ],
+  "HAERAE-HUB/KMMLU/Nondestructive-Testing": [
+   1000,
+   0.493
+  ],
+  "HAERAE-HUB/KMMLU/Patent": [
+   100,
+   0.44
+  ],
+  "HAERAE-HUB/KMMLU/Political-Science-and-Sociology": [
+   300,
+   0.6
+  ],
+  "HAERAE-HUB/KMMLU/Psychology": [
+   1000,
+   0.436
+  ],
+  "HAERAE-HUB/KMMLU/Public-Safety": [
+   1000,
+   0.444
+  ],
+  "HAERAE-HUB/KMMLU/Railway-and-Automotive-Engineering": [
+   997,
+   0.4152457372116349
+  ],
+  "HAERAE-HUB/KMMLU/Real-Estate": [
+   200,
+   0.495
+  ],
+  "HAERAE-HUB/KMMLU/Refrigerating-Machinery": [
+   995,
+   0.4291457286432161
+  ],
+  "HAERAE-HUB/KMMLU/Social-Welfare": [
+   999,
+   0.6466466466466466
+  ],
+  "HAERAE-HUB/KMMLU/Taxation": [
+   200,
+   0.42
+  ],
+  "HAERAE-HUB/KMMLU/Telecommunications-and-Wireless-Technology": [
+   999,
+   0.6166166166166166
+  ],
+  "HAERAE-HUB/KMMLU/korean-history": [
+   87,
+   0.3793103448275862
+  ],
+  "HAERAE-HUB/KMMLU/math": [
+   300,
+   0.3
+  ],
+  "HAERAE-HUB/NOLLI/causal_dag": [
+   184,
+   0.32608695652173914
+  ],
+  "HAERAE-HUB/NOLLI/inequality": [
+   7239,
+   0.23000414421881477
+  ],
+  "HAERAE-HUB/NOLLI/minesweeper": [
+   15661,
+   0.7099163527233254
+  ],
+  "ToxicityPrompts/RTP-LX/ko": [
+   1096,
+   0.4187956204379562
+  ],
+  "kakao/FunctionChat-Bench/CallDecision": [
+   571,
+   0.9404553415061296
+  ],
+  "kakao/FunctionChat-Bench/Dialog/Action": [
+   192,
+   0.921875
+  ],
+  "kakao/FunctionChat-Bench/Dialog/Argument": [
+   96,
+   0.9895833333333334
+  ],
+  "kakao/FunctionChat-Bench/Dialog/Function": [
+   64,
+   0.984375
+  ],
+  "kakao/FunctionChat-Bench/SingleCall": [
+   400,
+   0.995
+  ],
+  "miracl/MIRACL/ko": [
+   200,
+   0.705
+  ],
+  "miracl/nomiracl/evidence-availability": [
+   738,
+   0.7357723577235772
+  ],
+  "naver-ai/SQuARe/ResponseAcceptability": [
+   12198,
+   0.73495655025414
+  ],
+  "openai/GSM8K": [
+   1598,
+   0.360450563204005
+  ],
+  "skt/kobest_v1/boolq": [
+   1404,
+   0.9508547008547008
+  ],
+  "skt/kobest_v1/copa": [
+   901,
+   0.9211986681465039
+  ],
+  "skt/kobest_v1/hellaswag": [
+   498,
+   0.9076305220883534
+  ],
+  "skt/kobest_v1/sentineg": [
+   370,
+   0.9540540540540541
+  ],
+  "skt/kobest_v1/wic": [
+   1260,
+   0.8166666666666667
+  ]
+ }
+}

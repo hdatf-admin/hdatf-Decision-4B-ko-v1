@@ -1,0 +1,10 @@
+Adjudex 4B v7 (adjudex-4b-v7)
+
+Derived from Qwen/Qwen3.5-4B, revision 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a, under Apache License 2.0.
+
+Modifications: a 255-option decision readout replaces the generation output layer. Backbone and readout weights were
+updated by supervised fine-tuning. Full-attention layers use noncausal attention; pooling uses the last token.
+
+The serving and training code in source/ is from perplexity-ai/pplx-decider-v1.1-27b (Apache License 2.0), unchanged.
+
+No affiliation with or endorsement by Qwen or Perplexity is implied.

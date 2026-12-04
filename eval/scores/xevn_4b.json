@@ -1,0 +1,324 @@
+{
+ "korean_jev_index": 61.4971423843821,
+ "requested": 82452,
+ "answered": 82452,
+ "areas": {
+  "knowledge": 49.765526932703246,
+  "language": 61.93133059865778,
+  "retrieval": 44.97903726708075,
+  "tools": 94.0235494367641,
+  "arts": 64.321608040201
+ },
+ "units": {
+  "skt/kobest_v1/boolq": {
+   "area": "language",
+   "skill": 89.74358974358974
+  },
+  "skt/kobest_v1/copa": {
+   "area": "knowledge",
+   "skill": 88.67924528301887
+  },
+  "skt/kobest_v1/hellaswag": {
+   "area": "knowledge",
+   "skill": 84.73895582329317
+  },
+  "skt/kobest_v1/wic": {
+   "area": "language",
+   "skill": 60.0
+  },
+  "skt/kobest_v1/sentineg": {
+   "area": "language",
+   "skill": 91.89189189189189
+  },
+  "ToxicityPrompts/RTP-LX/ko": {
+   "area": "language",
+   "skill": 50.351842022972846
+  },
+  "HAERAE-HUB/KMMLU": {
+   "area": "knowledge",
+   "skill": 38.33538897223851
+  },
+  "CohereLabsCommunity/multilingual-reward-bench/ko": {
+   "area": "arts",
+   "skill": 64.321608040201
+  },
+  "HAERAE-HUB/NOLLI": {
+   "area": "knowledge",
+   "skill": 3.8380551537321743
+  },
+  "openai/GSM8K/ko": {
+   "area": "knowledge",
+   "skill": 33.235989431233484
+  },
+  "naver-ai/SQuARe/ResponseAcceptability": {
+   "area": "language",
+   "skill": 17.669329334834426
+  },
+  "miracl/ko": {
+   "area": "retrieval",
+   "skill": 44.97903726708075
+  },
+  "kakao/FunctionChat-Bench": {
+   "area": "tools",
+   "skill": 94.0235494367641
+  }
+ },
+ "family_accuracy": {
+  "CohereLabsCommunity/multilingual-reward-bench/ko": [
+   2786,
+   0.821608040201005
+  ],
+  "HAERAE-HUB/KMMLU/Accounting": [
+   100,
+   0.51
+  ],
+  "HAERAE-HUB/KMMLU/Agricultural-Sciences": [
+   1000,
+   0.402
+  ],
+  "HAERAE-HUB/KMMLU/Aviation-Engineering-and-Maintenance": [
+   999,
+   0.5325325325325325
+  ],
+  "HAERAE-HUB/KMMLU/Biology": [
+   1000,
+   0.458
+  ],
+  "HAERAE-HUB/KMMLU/Chemical-Engineering": [
+   1000,
+   0.62
+  ],
+  "HAERAE-HUB/KMMLU/Chemistry": [
+   600,
+   0.67
+  ],
+  "HAERAE-HUB/KMMLU/Civil-Engineering": [
+   1000,
+   0.508
+  ],
+  "HAERAE-HUB/KMMLU/Computer-Science": [
+   999,
+   0.7747747747747747
+  ],
+  "HAERAE-HUB/KMMLU/Construction": [
+   999,
+   0.42742742742742745
+  ],
+  "HAERAE-HUB/KMMLU/Criminal-Law": [
+   200,
+   0.42
+  ],
+  "HAERAE-HUB/KMMLU/Ecology": [
+   1000,
+   0.554
+  ],
+  "HAERAE-HUB/KMMLU/Economics": [
+   130,
+   0.5692307692307692
+  ],
+  "HAERAE-HUB/KMMLU/Education": [
+   100,
+   0.66
+  ],
+  "HAERAE-HUB/KMMLU/Electrical-Engineering": [
+   998,
+   0.3877755511022044
+  ],
+  "HAERAE-HUB/KMMLU/Electronics-Engineering": [
+   1000,
+   0.687
+  ],
+  "HAERAE-HUB/KMMLU/Energy-Management": [
+   999,
+   0.43343343343343343
+  ],
+  "HAERAE-HUB/KMMLU/Environmental-Science": [
+   1000,
+   0.394
+  ],
+  "HAERAE-HUB/KMMLU/Fashion": [
+   999,
+   0.5075075075075075
+  ],
+  "HAERAE-HUB/KMMLU/Food-Processing": [
+   1000,
+   0.518
+  ],
+  "HAERAE-HUB/KMMLU/Gas-Technology-and-Engineering": [
+   999,
+   0.45345345345345345
+  ],
+  "HAERAE-HUB/KMMLU/Geomatics": [
+   998,
+   0.4589178356713427
+  ],
+  "HAERAE-HUB/KMMLU/Health": [
+   100,
+   0.68
+  ],
+  "HAERAE-HUB/KMMLU/Industrial-Engineer": [
+   1000,
+   0.536
+  ],
+  "HAERAE-HUB/KMMLU/Information-Technology": [
+   1000,
+   0.781
+  ],
+  "HAERAE-HUB/KMMLU/Interior-Architecture-and-Design": [
+   1000,
+   0.648
+  ],
+  "HAERAE-HUB/KMMLU/Law": [
+   1000,
+   0.496
+  ],
+  "HAERAE-HUB/KMMLU/Machine-Design-and-Manufacturing": [
+   999,
+   0.5655655655655656
+  ],
+  "HAERAE-HUB/KMMLU/Management": [
+   1000,
+   0.652
+  ],
+  "HAERAE-HUB/KMMLU/Maritime-Engineering": [
+   600,
+   0.5516666666666666
+  ],
+  "HAERAE-HUB/KMMLU/Marketing": [
+   1000,
+   0.82
+  ],
+  "HAERAE-HUB/KMMLU/Materials-Engineering": [
+   1000,
+   0.586
+  ],
+  "HAERAE-HUB/KMMLU/Mechanical-Engineering": [
+   1000,
+   0.477
+  ],
+  "HAERAE-HUB/KMMLU/Nondestructive-Testing": [
+   1000,
+   0.566
+  ],
+  "HAERAE-HUB/KMMLU/Patent": [
+   100,
+   0.37
+  ],
+  "HAERAE-HUB/KMMLU/Political-Science-and-Sociology": [
+   300,
+   0.62
+  ],
+  "HAERAE-HUB/KMMLU/Psychology": [
+   1000,
+   0.53
+  ],
+  "HAERAE-HUB/KMMLU/Public-Safety": [
+   1000,
+   0.466
+  ],
+  "HAERAE-HUB/KMMLU/Railway-and-Automotive-Engineering": [
+   997,
+   0.47843530591775324
+  ],
+  "HAERAE-HUB/KMMLU/Real-Estate": [
+   200,
+   0.47
+  ],
+  "HAERAE-HUB/KMMLU/Refrigerating-Machinery": [
+   995,
+   0.46030150753768845
+  ],
+  "HAERAE-HUB/KMMLU/Social-Welfare": [
+   999,
+   0.6926926926926927
+  ],
+  "HAERAE-HUB/KMMLU/Taxation": [
+   200,
+   0.405
+  ],
+  "HAERAE-HUB/KMMLU/Telecommunications-and-Wireless-Technology": [
+   999,
+   0.6626626626626627
+  ],
+  "HAERAE-HUB/KMMLU/korean-history": [
+   87,
+   0.367816091954023
+  ],
+  "HAERAE-HUB/KMMLU/math": [
+   300,
+   0.36
+  ],
+  "HAERAE-HUB/NOLLI/causal_dag": [
+   184,
+   0.32608695652173914
+  ],
+  "HAERAE-HUB/NOLLI/inequality": [
+   7239,
+   0.27959662936869734
+  ],
+  "HAERAE-HUB/NOLLI/minesweeper": [
+   15661,
+   0.46127322648617586
+  ],
+  "ToxicityPrompts/RTP-LX/ko": [
+   1096,
+   0.4908759124087591
+  ],
+  "kakao/FunctionChat-Bench/CallDecision": [
+   571,
+   0.957968476357268
+  ],
+  "kakao/FunctionChat-Bench/Dialog/Action": [
+   192,
+   0.90625
+  ],
+  "kakao/FunctionChat-Bench/Dialog/Argument": [
+   96,
+   1.0
+  ],
+  "kakao/FunctionChat-Bench/Dialog/Function": [
+   64,
+   0.984375
+  ],
+  "kakao/FunctionChat-Bench/SingleCall": [
+   400,
+   0.995
+  ],
+  "miracl/MIRACL/ko": [
+   200,
+   0.655
+  ],
+  "miracl/nomiracl/evidence-availability": [
+   738,
+   0.6273712737127372
+  ],
+  "naver-ai/SQuARe/ResponseAcceptability": [
+   12198,
+   0.5686997868503033
+  ],
+  "openai/GSM8K": [
+   1598,
+   0.44367959949937424
+  ],
+  "skt/kobest_v1/boolq": [
+   1404,
+   0.9487179487179487
+  ],
+  "skt/kobest_v1/copa": [
+   901,
+   0.9433962264150944
+  ],
+  "skt/kobest_v1/hellaswag": [
+   498,
+   0.8855421686746988
+  ],
+  "skt/kobest_v1/sentineg": [
+   370,
+   0.9594594594594594
+  ],
+  "skt/kobest_v1/wic": [
+   1260,
+   0.8
+  ]
+ }
+}
