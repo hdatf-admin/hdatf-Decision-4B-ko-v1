@@ -12,14 +12,23 @@
 가중치(약 8.4GB)는 Hugging Face 저장소에 있습니다: https://huggingface.co/Hdatf/hdatf-Decision-4B-ko-v1
 이 저장소에는 모델 카드, 사용 예제, 예측 파일과 채점 결과, 라이선스 고지가 있습니다.
 
-한국어 판단에 맞춰 학습한 4B 결정 모델입니다.
-글이나 그림(최대 4장)으로 상황을 주고 보기를 제시하면, 보기마다 확률을 냅니다.
-글을 만들어 내지 않고 보기 중에서 고르기만 합니다.
+**한국어 판단 능력에 최적화된 4B 결정 모델(Decision Model)**
 
-A 4B decision model tuned for Korean. Given a situation (text, up to 4 images) and options, it returns a probability for each option.
-It scored 72.02 on the Korean Jev Decision Index v0.2 (82,452 items, official `score.py`, self-measured), the highest among the 10 Korean public decision models we measured under the same conditions.
+hdatf-Decision-4B-ko-v1은 한국어 환경에서의 판단 및 의사결정 능력을 강화한 4B 규모의 모델입니다.
 
-## English summary
+텍스트와 이미지(최대 4장)로 구성된 상황과 선택지를 입력받아 각 선택지에 대한 확률을 반환합니다. 일반적인 생성형 언어 모델과 달리 자유 형식의 텍스트를 생성하지 않으며, 주어진 선택지에 대한 판단을 확률 분포로 제공합니다.
+
+Korean Jev Decision Index v0.2에서 **72.02점**을 기록했으며, 동일한 평가 환경에서 자체 측정한 국내 공개 결정 모델 10종의 점수를 모두 상회했습니다.
+
+## Overview
+
+hdatf-Decision-4B-ko-v1 is a 4B decision model optimized for Korean-language decision-making tasks. Given a situation described through text and up to four images, along with a set of options, the model returns a probability distribution over the provided options rather than generating free-form text.
+
+The model achieved a score of **72.02** on the Korean Jev Decision Index v0.2, evaluated on 82,452 items using the benchmark repository's official `score.py` script. This is the highest score among the Korean public decision models included in our in-house evaluation under the same conditions.
+
+All reported results are self-evaluated and do not represent an official leaderboard or independent third-party evaluation.
+
+### Key facts
 
 - **What it is**: a Korean decision model (choice, yes/no, rating) by HDATF. It does not generate text; it returns one probability per option, so it fits routing, triage, grading, moderation and LLM-as-a-judge style checks in Korean.
 - **Input**: a situation as text and up to 4 images (PNG, JPEG, WEBP), plus a question of type `choice` (up to 255 options), `noul` (yes/no) or `score` (2 to 10 levels).
@@ -31,17 +40,19 @@ It scored 72.02 on the Korean Jev Decision Index v0.2 (82,452 items, official `s
 - **How**: Adjudex-4B v7 (Qwen3.5-4B base) + three LoRA rank-16 runs (seeds 21, 22, 23) on Korean decision data, averaged and merged; probability temperature 2.5324. Serve it with the original code in `source/src/autojev`.
 - **License**: Apache 2.0 with the base model NOTICE. Training data licenses are listed below; no training text is included in this repository.
 
-## 한국어 결정 시험 점수
+## 1. 한국어 판단 성능 (Benchmark)
 
 <p align="center"><img src="assets/scoreboard.svg" width="100%" alt="HDATF scoreboard"></p>
 
-시험은 Korean Jev Decision Index v0.2입니다.  
-문항은 82,452개이며, 시험 저장소의 공식 `score.py`로 채점했습니다.
+- **벤치마크:** Korean Jev Decision Index v0.2
+- **평가 문항 수:** 82,452개
+- **평가 방식:** 벤치마크 저장소에서 제공하는 공식 `score.py` 사용
+- **평가 주체:** HDATF LabChin
 
-| 모델 | 저장소 | 점수 |
-|---|---|---|
-| **hdatf-Decision-4B-ko-v1 (이 모델)** | - | **72.02** |
-| Adjudex-4B v7 (출발 모델) | newsbang/adjudex-4b-v7 | 66.21 |
+| 모델 | 모델 저장소 | 점수 |
+|---|---|---:|
+| **hdatf-Decision-4B-ko-v1 (Ours)** | — | **72.02** |
+| Adjudex-4B v7 (Starting Model) | newsbang/adjudex-4b-v7 | 66.21 |
 | nari-decision-9b | blackmallangcow/nari-decision-9b | 63.89 |
 | nari-decision-4b | blackmallangcow/nari-decision-4b | 62.68 |
 | Torchcast Decision 4B | torchcast-ai/torchcast-decision-4b | 61.67 |
@@ -51,53 +62,232 @@ It scored 72.02 on the Korean Jev Decision Index v0.2 (82,452 items, official `s
 | Kanana decide 3B | kakaocorp/kanana-2-v-decide-3b-2611 | 57.64 |
 | CoCo-Decision-4B-Ko | corners-ai/CoCo-Decision-4B-Ko | 57.23 |
 | CoCo-Decision-2.4-4B | corners-ai/CoCo-Decision-2.4-4B | 57.17 |
-| Qwen3.5-4B (바탕 모델, 글자 읽기) | Qwen/Qwen3.5-4B | 51.92 |
+| Qwen3.5-4B (Base Model, 텍스트 기반 평가) | Qwen/Qwen3.5-4B | 51.92 |
 | kojev-4b | yblee-dacon/kojev-4b | 50.16 |
 | KoJev-v0 | NomaDamas/KoJev-v0 | 1.35 |
 
-### 점수 차이의 95% 구간
+### 통계적 유의성
 
-짝지은 cluster bootstrap을 1,000번 수행해 구간을 측정했습니다.  
-온도를 맞추기 전 점수(70.60)를 기준으로 측정했습니다.  
-온도는 선택하는 답을 바꾸지 않으므로, 이 점수와 공개 점수의 정답 여부는 문항별로 같습니다.
+모델 간 성능 차이의 통계적 유의성을 확인하기 위해 대응표본 군집 부트스트랩(paired cluster bootstrap)을 1,000회 수행하고, 95% 신뢰구간을 산출했습니다.
 
-- 출발 모델 Adjudex-4B v7보다 +4.39점이며, 구간은 [+3.40, +5.44]입니다.
-- nari-decision-9b보다 +6.71점이며, 구간은 [+5.51, +7.83]입니다.
-- nari-decision-4b보다 +7.92점이며, 구간은 [+6.68, +9.13]입니다.
-- Xevn-4B보다 +9.10점이며, 구간은 [+7.97, +10.25]입니다.
-- 측정한 국내 모델 9개와의 구간은 모두 0보다 큽니다(K-Decision-9B-v2는 구간을 측정하지 않았습니다).
+통계 분석에는 온도 보정 이전 점수인 **70.60점**을 사용했습니다. 온도 보정은 최상위 선택지(argmax)를 변경하지 않으므로, 보정 전후 모델의 문항별 정답 여부는 동일합니다.
 
-### 측정 조건과 한계
+| 비교 모델 | 점수 차이 | 95% 신뢰구간 |
+|---|---:|---:|
+| Adjudex-4B v7 | +4.39 | [+3.40, +5.44] |
+| nari-decision-9b | +6.71 | [+5.51, +7.83] |
+| nari-decision-4b | +7.92 | [+6.68, +9.13] |
+| Xevn-4B | +9.10 | [+7.97, +10.25] |
 
-- 모든 점수는 저희 GPU에서 저희가 측정한 값입니다. 제3자가 측정한 값은 없습니다.
-- 이 시험에는 공식 순위표가 없습니다. `score.py`에는 `official_jev_index=False`로 적혀 있습니다. 그래서 "공식 1위"라고 하지 않습니다.
-- 경쟁 모델은 원래 저장소의 코드를 판(revision)을 고정해 그대로 사용했습니다.
-- 입력 형태가 두 가지로 읽히면 두 형태로 모두 풀고, 높은 값을 경쟁 모델의 점수로 했습니다.
-- K-Decision-9B-v2는 저장소의 서빙 형태로 측정한 값입니다. 다른 입력 형태로는 풀지 않았습니다. 그 형태로 받을 수 있는 최대값도 62.87이라 순위는 바뀌지 않습니다.
-- 출발 모델을 Adjudex-4B v7로 고른 것은 이 시험의 원본 점수를 확인한 뒤입니다.
-- 모든 모델의 예측 파일(문항 ID와 보기별 확률만 포함)과 채점 결과를 https://github.com/hdatf-admin/hdatf-Decision-4B-ko-v1 의 `eval` 폴더에 공개했습니다. 누구나 공식 `score.py`로 다시 채점할 수 있습니다.
-- 학습 자료의 42%는 시험과 같은 출처(KoBEST, SQuARe, MIRACL)의 공식 학습용 자료입니다. 시험 문항 자체는 사용하지 않았습니다.
+신뢰구간을 산출한 국내 비교 모델 9종 모두에서 성능 차이의 95% 신뢰구간 하한이 0을 초과했습니다. K-Decision-9B-v2에 대해서는 별도의 신뢰구간을 산출하지 않았습니다.
 
-## 영어 유지
+### 평가 조건 및 한계
 
-한국어로 학습하면서 영어 판단이 떨어지지 않았는지 측정했습니다.
-모두 출발 모델 Adjudex-4B v7과 비교한 값입니다.
+평가 결과의 투명성과 재현성을 확보하기 위해 다음 사항을 명시합니다.
 
-- 개발용 영어 정책 판단 656문항: -0.76%p.
-- JevBench 공개 231문항: 192 대 192(같음).
-- DecisionPivot 핵심: 42.1 대 41.8.
+- 모든 평가 결과는 자체 GPU 환경에서 측정했으며, 독립적인 제3자 검증을 거치지 않았습니다.
+- 해당 벤치마크에는 공식 리더보드가 존재하지 않습니다. 평가 스크립트에도 `official_jev_index=False`로 명시되어 있으므로, 본 결과를 공식 순위 또는 공식 1위로 주장하지 않습니다.
+- 비교 모델은 각 원본 저장소의 리비전(revision)을 고정하고, 제공된 코드를 그대로 사용해 평가했습니다.
+- 두 가지 입력 형식으로 해석할 수 있는 경우에는 각각 평가한 뒤 더 높은 점수를 비교 결과로 채택했습니다.
+- K-Decision-9B-v2는 원본 저장소에서 제공하는 서빙 형식으로 평가했으며, 대체 입력 형식은 평가하지 않았습니다. 해당 형식에서 산출 가능한 점수의 상한은 62.87점으로, 본 모델과의 순위 관계에는 영향을 미치지 않습니다.
+- 학습 시작 모델인 Adjudex-4B v7은 해당 벤치마크에서의 기존 성능을 확인한 후 선정했습니다.
+- 전체 학습 데이터의 42%는 평가 벤치마크와 동일한 데이터 출처(KoBEST, SQuARe, MIRACL)의 공식 학습용 분할(train split)에서 구성했습니다. 평가 문항 자체는 학습에 사용하지 않았습니다.
 
-영어 성능은 "올랐다"가 아니라 "유지했다"로 읽어 주십시오.
+### 평가 결과의 재현성
 
-## 알려진 약점
+모델별 예측 결과와 채점 결과를 아래 GitHub 저장소의 `eval/` 디렉터리에 공개합니다.
 
-- 독성 정도 판단(RTP-LX)의 정확도가 44.4에서 39.0으로 하락했습니다.
-- 같은 과제의 RPS 기술 점수는 출발 모델이 33.76, 온도를 맞추기 전 모델이 0.0, 공개 판이 27.51입니다.
-- 온도(2.5324)는 개발용 독성 자료(BEEP, 시험과 다른 출처)로 선정했습니다. 다만 이 작업은 시험의 RTP-LX 값 0.0을 확인한 뒤 시작했습니다.
-- KMMLU 정확도는 59.7에서 59.2로 0.5 하락했습니다.
-- 그림 입력에는 출발 모델의 그림 인코더를 그대로 사용합니다(텐서 297개 해시 일치). 그림 판단의 한국어 시험 점수는 아직 측정하지 않았습니다.
+https://github.com/hdatf-admin/hdatf-Decision-4B-ko-v1
 
-## 쓰임새: 데이터 온톨로지, 위키, 임베딩 검색
+예측 파일에는 문항 ID와 선택지별 확률만 포함되어 있으며, 벤치마크에서 제공하는 공식 `score.py`를 사용해 평가 결과를 재현할 수 있습니다.
+
+## 2. 영어 판단 성능 유지 (English Capability Retention)
+
+한국어 특화 학습 과정에서 기존 모델의 영어 판단 능력이 저하되는지를 확인하기 위해 별도의 영어 평가를 수행했습니다.
+
+모든 비교는 학습 시작 모델인 Adjudex-4B v7을 기준으로 합니다.
+
+| 평가 항목 | 평가 결과 |
+|---|---|
+| 영어 정책 판단 개발 데이터셋 (656문항) | -0.76%p |
+| JevBench 공개 데이터셋 (231문항) | 192 → 192 |
+| DecisionPivot Core | 42.1 → 41.8 |
+
+측정된 평가 항목에서 영어 판단 성능의 변화는 제한적이었습니다.
+
+본 결과는 영어 성능의 향상이 아닌, **한국어 판단 능력을 강화하는 과정에서 기존 영어 판단 능력을 대체로 유지했다는 결과**로 해석하는 것이 적절합니다.
+
+## 3. 알려진 한계 (Known Limitations)
+
+본 모델은 한국어 판단 성능 개선을 목표로 개발되었으며, 일부 평가 영역에서는 학습 시작 모델 대비 성능 저하가 관찰되었습니다.
+
+**독성 수준 판단 (RTP-LX)**
+
+정확도가 44.4에서 39.0으로 하락했습니다.
+
+동일 과제에서 측정한 RPS 기술 점수(RPS Skill Score)는 다음과 같습니다.
+
+| 모델 | RPS Skill Score |
+|---|---:|
+| Adjudex-4B v7 | 33.76 |
+| hdatf-Decision-4B-ko-v1 (보정 전) | 0.00 |
+| hdatf-Decision-4B-ko-v1 (공개 버전) | 27.51 |
+
+확률 보정에 사용된 온도 파라미터(2.5324)는 평가 벤치마크와 다른 출처의 독성 판단 개발 데이터셋인 BEEP을 기반으로 선정했습니다.
+
+다만, 해당 보정 작업은 RTP-LX의 초기 RPS 기술 점수가 0.0임을 확인한 이후 진행되었습니다. 따라서 공개 버전의 성능을 해석할 때 이러한 사후 보정 과정을 고려해야 합니다.
+
+**한국어 지식 평가 (KMMLU)**
+
+정확도가 59.7에서 59.2로 0.5 하락했습니다.
+
+**이미지 기반 판단 (Visual Decision-Making)**
+
+학습 시작 모델의 이미지 인코더를 변경하지 않고 유지했습니다. 이미지 인코더를 구성하는 297개 텐서의 해시가 원본 모델과 일치함을 확인했습니다.
+
+이미지 입력을 지원하지만, 한국어 이미지 기반 판단 성능에 대한 별도의 정량적 평가는 아직 수행하지 않았습니다.
+
+## 4. 학습 방법 (Training Methodology)
+
+### 모델 구성
+
+| 항목 | 세부 정보 |
+|---|---|
+| 모델 규모 | 4B |
+| 학습 시작 모델 | newsbang/adjudex-4b-v7 |
+| 시작 모델 리비전 | ff4677a2 |
+| 기반 모델 | Qwen/Qwen3.5-4B |
+| 기반 모델 리비전 | 851bf6e8 |
+| 학습 방식 | LoRA |
+| LoRA Rank | 16 |
+| Random Seeds | 21, 22, 23 |
+| 시드별 학습 데이터 | 20,000건 |
+| 시드별 학습 스텝 | 5,000 |
+| 최대 시퀀스 길이 | 3,072 |
+| 학습률 | 5e-5 |
+| 손실 함수 | Cross-Entropy over Option Logits |
+| Readout Head | Frozen |
+| 가중치 병합 | Mean LoRA Delta |
+| 최종 Temperature | 2.5324 |
+
+### 학습 및 가중치 병합
+
+Adjudex-4B v7을 학습 시작 모델로 사용해 세 개의 독립적인 랜덤 시드에서 LoRA 학습을 수행했습니다.
+
+학습에는 선택지 로짓(option logits)에 대한 교차 엔트로피 손실 함수를 사용했으며, 판단 헤드(readout head)의 가중치는 고정했습니다.
+
+학습 완료 후 세 LoRA 어댑터의 가중치 변화량(weight delta)을 평균하여 모델 본체에 병합했습니다.
+
+최종 가중치 조합은 평가 벤치마크의 결과를 확인하기 전에 사전에 정의한 개발용 선정 기준에 따라 결정했습니다.
+
+### 확률 보정 (Temperature Calibration)
+
+최종 공개 모델에는 온도 스케일링(temperature scaling)을 적용했습니다.
+
+- 시작 모델의 온도: 0.974
+- 보정 배율: 2.6배
+- 최종 적용 온도: 2.5324
+
+온도 스케일링은 선택지별 확률 분포를 조정하지만, 최상위 선택지의 순위 및 argmax 결과는 변경하지 않습니다.
+
+## 5. 학습 데이터 및 라이선스 (Training Data & Licensing)
+
+학습 데이터는 한국어 이해, 자연어 추론, 독해, 정보 검색, 문장 분류 및 정책 판단 능력을 강화하기 위해 다양한 공개 데이터셋과 자체 합성 데이터로 구성했습니다.
+
+| 데이터셋 | 구성 비율 | 라이선스 |
+|---|---:|---|
+| KoBEST 공식 학습용 분할 | 22% | CC BY-SA 4.0 |
+| SQuARe 공식 학습용 분할 | 14% | MIT |
+| MIRACL 한국어 학습용 분할 | 6% | 주석: Apache 2.0 / 위키백과 본문: CC BY-SA 3.0 |
+| KorQuAD 1.0 학습용 분할 | 12% | CC BY-ND 2.0 KR |
+| 영어 정책 판단 합성 데이터 | 10% | 자체 생성 데이터 |
+| KLUE (NLI, MRC, RE, DST, TC, STS) | 31% | CC BY-SA 4.0 |
+| NSMC | 5% | GitHub: CC0 1.0 / Hugging Face Hub: CC BY 2.0 |
+| **합계** | **100%** | — |
+
+SQuARe: Copyright 2023-present NAVER Cloud Corp.
+
+영어 정책 판단 합성 데이터는 외부 저작물의 원문을 포함하지 않습니다.
+
+### 데이터 전처리 및 평가 데이터 오염 방지
+
+결정 모델의 학습 형식에 맞춰 지시문과 선택지 명칭을 새롭게 구성했습니다.
+
+평가 데이터와의 중복 및 유사성을 줄이기 위해 다음 문항을 추가로 제외했습니다.
+
+| 데이터셋 | 제외 문항 수 |
+|---|---:|
+| KoBEST | 240 |
+| SQuARe | 62 |
+| MIRACL | 202 |
+| KorQuAD | 89 |
+| **합계** | **593** |
+
+다음 데이터는 학습에 사용하지 않았습니다.
+
+- 평가 벤치마크의 원본 문항
+- 평가 문항을 재표현한 데이터
+- KMMLU 학습용 데이터
+- NOLLI 및 RTP-LX 데이터
+- GSM8K 형식의 학습 데이터
+
+본 모델 저장소에는 학습 데이터셋의 원문이나 문항을 포함하지 않습니다.
+
+## 6. 사용 방법 (Usage)
+
+<p align="center"><img src="assets/decide.svg" width="100%" alt="HDATF decision scenes"></p>
+
+본 모델은 Adjudex와 함께 공개된 원본 서빙 코드(`source/src/autojev`)를 그대로 사용합니다.
+
+### 설치 및 서버 실행
+
+```bash
+pip install -r requirements.txt
+cd source/src
+AUTOJEV_CHECKPOINT=<모델 저장소 경로> AUTOJEV_HOST=127.0.0.1 PORT=8000 python -m autojev.server
+```
+
+### API 요청 예시
+
+**Endpoint:** POST /v1/systemone
+
+```json
+{
+  "model": "jev-latest",
+  "state": "주문한 지 일주일이 지났는데 아직 배송 조회가 안 됩니다. 언제 오나요?",
+  "questions": {
+    "team": {
+      "type": "choice",
+      "instructions": "이 문의는 어느 부서가 맡아야 합니까?",
+      "criteria": {
+        "배송": null,
+        "환불": null,
+        "제품 불량": null,
+        "회원 정보": null
+      }
+    }
+  },
+  "images": []
+}
+```
+
+위 요청에 대해 본 모델은 **배송** 선택지에 **0.897(89.7%)**의 확률을 반환했습니다.
+
+### 지원하는 판단 유형
+
+| 유형 | API Type | 설명 |
+|---|---|---|
+| 선택형 판단 | choice | 최대 255개 선택지에 대한 판단 |
+| 이진 판단 | noul | 예 또는 아니요에 대한 판단 |
+| 척도 기반 판단 | score | 2~10단계 척도를 기반으로 한 평가 |
+
+### 멀티모달 입력
+
+단일 요청당 최대 4장의 이미지를 입력할 수 있습니다.
+
+지원 형식은 PNG, JPEG, WEBP이며, 이미지는 Data URL 형태로 전달할 수 있습니다.
+
+## 7. 활용 예: 데이터 온톨로지, 위키, 임베딩 검색 (Use Cases)
 
 이 모델은 보기 가운데 하나를 고르고 확률을 내기 때문에 지식 관리 작업에도 그대로 쓸 수 있습니다.
 
@@ -122,70 +312,29 @@ It scored 72.02 on the Korean Jev Decision Index v0.2 (82,452 items, official `s
 
 검색 결과 재선택과 답변 가능한 문서 필터링을 `examples/rerank.py`에 함수로 구현했습니다.
 
-## 학습 방법
+## 8. 라이선스 및 고지 (License & Notices)
 
-- 출발 모델은 Adjudex-4B v7(newsbang/adjudex-4b-v7, 판 ff4677a2, Apache 2.0)입니다. 바탕 모델은 Qwen3.5-4B(판 851bf6e8)입니다.
-- LoRA rank 16으로 seed 21, 22, 23을 각각 학습했습니다.
-- seed마다 20,000건으로 5,000 step을 학습했습니다. 길이 한도는 3,072이고 학습률은 5e-5입니다.
-- 손실 함수는 보기 logits의 cross-entropy입니다. 판정 머리(readout)는 학습하지 않았습니다.
-- 세 LoRA의 가중치 변화를 평균해 본체에 합쳤습니다.
-- 이 조합은 시험 결과를 확인하기 전에 개발용 규칙에 따라 선택했습니다.
-- 확률 온도는 출시 값 0.974의 2.6배인 2.5324입니다. 가장 높은 보기를 고르는 답은 온도와 관계없습니다.
+본 모델은 **Apache License 2.0**에 따라 배포하며, 저장소에 `LICENSE` 및 `NOTICE` 파일을 제공합니다.
 
-## 학습 자료와 라이선스
+학습 시작 모델인 Adjudex-4B v7의 기존 `NOTICE` 내용을 유지합니다.
 
-| 자료 | 배합 | 라이선스 |
-|---|---|---|
-| KoBEST 공식 학습용 | 22% | CC BY-SA 4.0 |
-| SQuARe 공식 학습용 | 14% | MIT (Copyright 2023-present NAVER Cloud Corp.) |
-| MIRACL 한국어 학습용 | 6% | 주석 Apache 2.0, 위키백과 글 CC BY-SA 3.0 |
-| KorQuAD 1.0 학습용 | 12% | CC BY-ND 2.0 KR |
-| 영어 정책 판단 합성 문항 | 10% | 합성 문항(남의 글 없음) |
-| KLUE NLI, MRC, RE, DST, TC, STS | 31% | CC BY-SA 4.0 |
-| NSMC | 5% | GitHub 표기 CC0 1.0, Hub 표기 CC BY 2.0 |
+Qwen, Perplexity 및 Adjudex 관련 명칭은 모델의 기술적 계보와 출처를 명시하기 위한 것이며, 해당 개발 주체와의 공식적인 제휴, 후원 또는 보증 관계를 의미하지 않습니다.
 
-- 지시문과 보기 이름을 새로 작성했습니다.
-- 시험과 유사한 문항을 추가로 제외했습니다(KoBEST 240개, SQuARe 62개, MIRACL 202개, KorQuAD 89개).
-- 시험 문항, 표현만 바꾼 문항, KMMLU 학습용 자료, NOLLI, RTP-LX, GSM8K 방식 자료는 사용하지 않았습니다.
-- 이 저장소에는 학습 자료의 글이나 문항을 넣지 않았습니다.
+각 학습 데이터셋의 라이선스는 앞서 명시한 조건을 따릅니다.
 
-## 사용 방법
+학습 데이터의 라이선스가 학습된 모델 가중치에 적용되는지에 대해서는 해당 라이선스 원문에 명시적인 규정이 없습니다.
 
-<p align="center"><img src="assets/decide.svg" width="100%" alt="HDATF decision scenes"></p>
+본 모델은 자유 형식의 텍스트를 생성하지 않고 선택지에 대한 확률을 반환합니다. 당사는 이러한 모델의 특성과 학습 방식을 고려하여 모델 가중치를 학습 데이터의 변형물로 간주하지 않는 입장을 취하고 있습니다.
 
-출발 모델과 함께 공개된 원본 서버 코드(`source/src/autojev`)를 그대로 사용합니다.
+다만, 이는 당사의 해석이며 법률적 판단이나 공식적인 법률 자문을 구성하지 않습니다.
 
-```bash
-pip install -r requirements.txt
-cd source/src
-AUTOJEV_CHECKPOINT=<이 저장소를 받은 폴더> AUTOJEV_HOST=127.0.0.1 PORT=8000 python -m autojev.server
-```
+## 9. 개발 (Development)
 
-요청(`POST /v1/systemone`):
+본 모델은 **HDATF(현대에이티에프) LabChin**에서 개발했습니다.
 
-```json
-{"model": "jev-latest",
- "state": "주문한 지 일주일이 지났는데 아직 배송 조회가 안 됩니다. 언제 오나요?",
- "questions": {"team": {"type": "choice", "instructions": "이 문의는 어느 부서가 맡아야 합니까?",
-                        "criteria": {"배송": null, "환불": null, "제품 불량": null, "회원 정보": null}}},
- "images": []}
-```
+**Developed by HDATF · LabChin**
 
-- 질문 종류는 세 가지입니다. 보기 고르기(`choice`, 보기 최대 255개), 예 또는 아니요(`noul`), 점수 매기기(`score`, 2단계에서 10단계)입니다.
-- 한 요청에 그림을 최대 4장까지 넣을 수 있습니다(PNG, JPEG, WEBP, data URL).
-- 위 요청에서 이 모델은 "배송"에 확률 0.897을 줬습니다.
-
-## 라이선스와 고지
-
-- 이 모델은 Apache License 2.0으로 배포합니다. `LICENSE`와 `NOTICE`를 함께 제공합니다.
-- 출발 모델의 `NOTICE` 원문을 그대로 유지합니다. Qwen, Perplexity, Adjudex를 만든 쪽과 제휴하거나 보증받았다는 뜻은 아닙니다.
-- 학습 자료의 라이선스는 위 표와 같습니다. 가중치에 학습 자료의 라이선스가 적용되는지는 원문에서 정하지 않습니다. 이 모델은 글을 생성하지 않고 보기 확률만 출력하므로 학습 자료의 변형물로 보지 않습니다. 이는 저희의 해석이며 법률 의견은 아닙니다.
-
-## 만든 곳
-
-- HDATF(현대에이티에프) LabChin이 만들었습니다.
-
-## 인용 / Citation
+## 10. 인용 (Citation)
 
 ```bibtex
 @misc{hdatf2026decision4bko,
