@@ -184,7 +184,6 @@ AUTOJEV_CHECKPOINT=<이 저장소를 받은 폴더> AUTOJEV_HOST=127.0.0.1 PORT=
 ## 만든 곳
 
 - HDATF(현대에이티에프) LabChin이 만들었습니다.
-- 전남테크노파크 GPU 지원 사업의 B200 GPU로 학습하고 평가했습니다.
 
 ## 인용 / Citation
 
