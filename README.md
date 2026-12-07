@@ -342,6 +342,63 @@ python -m autojev.server
 - **Embedding Retrieval Reranking:** 임베딩 검색 후보 문서 재정렬, RAG 답변 전 문서 적합성 확인
 - **Ontology & Wiki:** 데이터 온톨로지의 개체 간 관계 판단, 위키 중복 문서 탐지
 
+### 실측 예시: 한국어 사이트 브라우저 조작 / Browser Use
+
+모델이 다음 행동을 고르면 브라우저 도구가 실행합니다.
+영상은 KOCW에서 '물리학'을 검색하는 실행입니다.
+첫 번째 강의인 '일반물리학 및 실험(1)' 정보 페이지까지 엽니다.
+
+![KOCW 강의 검색](https://raw.githubusercontent.com/hdatf-admin/hdatf-Decision-4B-ko-v1/main/assets/browser-kocw.gif)
+
+실제 Chromium 브라우저에서 공개 사이트를 엽니다.
+매 단계마다 누를 수 있는 곳에 번호를 표시해 화면을 찍습니다.
+모델에는 이 사진과 주소, 제목, 본문 앞부분, 행동 보기를 줍니다.
+보기에는 누르기, 입력, 스크롤, 뒤로 가기, 완료가 있습니다.
+모델이 보기마다 확률을 내면 Playwright라는 브라우저 조작 도구가 가장 높은 확률의 행동을 실행합니다.
+
+12월 7일(2026년), 공개 과제 목록 [korean-online-mind2web](https://huggingface.co/datasets/junyeong-nero/korean-online-mind2web)에서 고른 과제 7개를 측정했습니다.
+KOCW 강의 검색 5개와 홈택스 안내 검색 2개입니다.
+로그인, 결제, 개인 정보 입력은 포함하지 않았습니다.
+시험용(dev) 과제 50개는 접근 제한과 이용약관, 봇 확인 화면 등의 이유로 제외했습니다.
+같은 목록의 train과 test에서 과제를 골랐습니다.
+
+성공 여부는 실행이 끝난 화면으로 판단했습니다.
+
+- KOCW: 검색 결과의 첫 번째 강의 정보 페이지에 도달하면 성공입니다.
+- 홈택스: 끝 화면 제목에 검색어가 있어야 합니다. 메인 화면과 검색 결과 화면은 성공에서 제외합니다.
+
+모든 모델에 같은 과제와 행동 보기, 성공 기준을 적용했습니다.
+실행당 최대 15단계로 제한했습니다.
+각 과제를 3번씩 실행해 모델과 입력 방식별로 21번을 측정했습니다.
+아래 표는 성공한 실행 수와 비율입니다.
+
+| 모델 | 글만 | 사진과 글 |
+|---|---|---|
+| hdatf-Decision-4B-ko-v1 | 3/21 (14.3%) | 5/21 (23.8%) |
+| Adjudex-4B v7 (학습 전 출발 모델) | 0/21 | 2/21 (9.5%) |
+| torchcast-decision-4b | 0/21 | 그림 입력 미지원 |
+| flymy decision-4b-v1.2 | 0/21 | 그림 입력 미지원 |
+
+HDATF 모델에 사진과 글을 함께 준 실행의 성공은 두 과제에 집중됐습니다.
+KOCW '물리학' 검색에서 3번, 홈택스 '연말정산' 검색에서 2번 성공했습니다.
+나머지 KOCW 과제 4개는 검색 후 강의 정보 페이지에 도달하지 못했습니다.
+도중에 완료를 고르거나 스크롤을 반복했습니다.
+사진만 준 HDATF 모델은 21번 모두 실패했습니다.
+
+HDATF 모델의 단계당 평균 판단 시간은 사진과 글을 줄 때 221ms였습니다.
+글만 줄 때는 110ms였습니다.
+B200 GPU의 1/7 분할 인스턴스를 다른 시연과 함께 사용한 값입니다.
+이 시간은 모델의 판단 시간이며, 페이지가 열리는 시간까지 포함한 전체 작업 시간과는 구분됩니다.
+
+측정 범위는 사이트 2곳의 과제 7개입니다.
+간단한 검색 과제에서도 성공률이 낮았습니다.
+성공 기준은 HDATF가 정했으며, 도착 화면을 기준으로 판단했습니다.
+과제에서 요구한 정보 확인 전체를 평가하는 데에는 한계가 있습니다.
+다른 사이트나 복잡한 작업에서의 성능은 이 결과로 판단하기 어렵습니다.
+브라우저 조작 코드는 모델 외부에서 실행하므로 실제 사용에도 별도 도구가 필요합니다.
+
+The model selects browser actions from screenshots and text, and Playwright executes them; the video shows a KOCW physics search followed by opening the first course's information page. On December 7, 2026, 7 tasks from korean-online-mind2web were each run 3 times with the same action options, a 15-step limit and destination-based success rules: the first course's information page for KOCW, or a page whose title contains the search term, excluding home and search-results pages, for Hometax. With screenshots and text, HDATF succeeded in 5 of 21 runs (23.8%), compared with 2 of 21 (9.5%) for its starting model, Adjudex-4B v7. HDATF defined the success rules, and the small task set and low success rate limit what these results establish about broader browser use. Browser execution requires separate tooling.
+
 ### 실측 예시: 데이터 온톨로지, 위키, 임베딩 검색
 
 한국어 결정 시험의 검색 영역(MIRACL 한국어) 점수는 학습 시작 모델 56.74에서 67.92로 11.18 올랐습니다.
