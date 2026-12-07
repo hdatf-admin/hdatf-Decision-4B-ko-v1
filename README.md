@@ -12,7 +12,7 @@
 
 텍스트와 이미지(최대 4장)로 구성된 상황과 판단 기준을 입력받아 각 선택지에 대한 확률을 반환합니다. 일반적인 생성형 언어 모델과 달리 자유 형식의 텍스트를 생성하지 않으며, 주어진 선택지에 대한 판단과 확률 산출에 특화되어 있습니다.
 
-Korean Jev Decision Index v0.2의 82,452개 문항에서 **72.02점**을 기록했으며, 동일한 평가 환경에서 자체 측정한 국내 공개 결정 모델 10종의 점수를 모두 상회했습니다.
+Korean Jev Decision Index v0.2의 전체 82,452문항을 공식 채점 코드 `score.py`로 채점해 **72.02점**을 기록했습니다. 같은 문항과 채점 코드, 같은 GPU로 비교한 국내 공개 결정 모델 10종보다 높은 점수입니다. `eval/` 폴더의 공개 답안으로 누구나 다시 채점할 수 있습니다.
 
 고객 문의 분류, 업무 라우팅, 콘텐츠 검토, 정책 준수 여부 판단, 자동 채점 및 LLM-as-a-Judge 등 구조화된 의사결정이 필요한 환경에 활용할 수 있습니다.
 
@@ -28,7 +28,7 @@ Rather than generating free-form text, the model evaluates a given situation and
 
 - **Capabilities:** Multiple-choice decisions, binary judgments, and ordinal ratings. Designed for routing, triage, automated grading, content moderation, policy evaluation, and LLM-as-a-Judge applications.
 - **Input:** Text and up to four images (PNG, JPEG, WEBP). Supports `choice` (up to 255 options), `noul` (yes/no), and `score` (2–10 levels).
-- **Benchmark:** Achieved **72.02** on the Korean Jev Decision Index v0.2, comprising 82,452 evaluation items, using the benchmark repository's official `score.py` script. This is the highest score among the 10 Korean public decision models included in our in-house comparison.
+- **Benchmark:** Scored **72.02** on all 82,452 items of Korean Jev Decision Index v0.2 using the benchmark repository's official `score.py`. It outscored all 10 Korean public decision models compared on the same items with the same scoring code and GPU. Prediction files and scoring results are published in `eval/` for rescoring.
 - **Reference model:** Jev 1.14 (TypeSafe, via the OpenRouter API) scored 67.75 on the same 82,452 items with the same `score.py`; this model scored 4.27 points higher.
 - **Statistical evaluation:** Paired cluster bootstrap analysis of the pre-calibration checkpoint (70.60, unchanged argmax) yielded a +4.39-point improvement over Adjudex-4B v7 (95% CI: +3.40 to +5.44) and a +6.71-point improvement over nari-decision-9b (95% CI: +5.51 to +7.83).
 - **English capability retention:** Achieved 192 correct answers out of 231 on the public JevBench evaluation, matching the starting model. English policy judgment performance decreased by 0.76 percentage points on a 656-item development set.
@@ -38,7 +38,7 @@ Rather than generating free-form text, the model evaluates a given situation and
 - **Deployment:** Compatible with the original AutoJev serving implementation located in `source/src/autojev`.
 - **License:** Apache License 2.0, with the original model's NOTICE retained. Training dataset licenses are documented below.
 
-All reported evaluation results are self-measured. They do not constitute an official leaderboard ranking or independent third-party verification.
+Anyone can rescore the prediction files published in `eval/` using the benchmark's official `score.py`. Jev 1.14 API outputs are not included. The benchmark has no official leaderboard, and no third-party rescoring results are available yet.
 
 ## 1. 한국어 판단 성능 / Benchmark
 
@@ -49,7 +49,7 @@ All reported evaluation results are self-measured. They do not constitute an off
 | Benchmark | Korean Jev Decision Index v0.2 |
 | Evaluation Items | 82,452 |
 | Evaluation Script | 공식 `score.py` |
-| Evaluation Type | 자체 평가 |
+| Evaluation Type | 전체 82,452문항, 공식 score.py로 채점, 공개 답안 재채점 가능 |
 | Final Score | **72.02** |
 | Pre-calibration Score | 70.60 |
 
@@ -96,7 +96,7 @@ K-Decision-9B-v2에 대해서는 별도의 신뢰구간 분석을 수행하지 �
 
 평가 결과의 투명성과 재현성을 확보하기 위해 다음과 같은 평가 조건 및 한계를 명시합니다.
 
-- 모든 점수는 HDATF의 자체 GPU 환경에서 측정했으며, 독립적인 제3자 검증을 거치지 않았습니다.
+- `eval/` 폴더에 답안 파일과 채점 결과를 공개했습니다. 누구나 공식 `score.py`로 공개 답안을 다시 채점할 수 있습니다. Jev 1.14의 API 답안은 공개 대상에서 제외했습니다. 이 시험에는 공식 순위표가 없습니다. 제3자의 재채점 결과는 아직 없습니다.
 - 해당 벤치마크에는 공식 리더보드가 존재하지 않습니다. 평가 스크립트에도 `official_jev_index=False`로 명시되어 있으므로, 본 모델의 성능을 공식 순위 또는 공식 1위로 주장하지 않습니다.
 - 비교 모델은 각 원본 저장소의 리비전(revision)을 고정하고, 제공된 코드를 그대로 사용해 평가했습니다.
 - 입력 형식에 복수의 해석이 가능한 경우에는 각각 평가한 뒤 더 높은 점수를 비교 모델의 최종 점수로 채택했습니다.
