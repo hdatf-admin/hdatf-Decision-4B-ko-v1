@@ -39,6 +39,9 @@ GitHub 저장소에서는 모델 카드, 사용 예제, 모델별 예측 파일,
 | license | Apache 2.0입니다. 바탕 모델의 NOTICE도 함께 제공합니다. |
 | 실행 방법 | Hugging Face에서 가중치를 받아 함께 제공하는 서빙 코드(source/src/autojev)로 HTTP 서버를 실행합니다. Hugging Face 호스팅 추론은 연결하지 않았습니다. |
 | 실행 환경 | CUDA GPU를 권장합니다. 글로벌 지수 채점은 NVIDIA B200의 MIG 1g.45gb 분할 인스턴스에서 BF16으로 실행했습니다. |
+| Typed Decisions 점수 | test 400건, 2,000개 결정에서 정확도 0.6905, KL 0.1993, Brier 0.1053, ECE 0.0304입니다. 시험 카드의 zero-shot 표 50개 가운데 33위입니다. |
+| 정밀도와 양자화 판 | BF16 가중치만 공개합니다(약 9.1GB). GGUF, 4bit, 8bit 판은 내지 않았습니다. 양자화했을 때의 점수는 측정 전입니다. |
+| 추론 GPU 메모리 | 측정 전입니다. BF16 가중치는 9,078,531,072바이트입니다. 글로벌 지수 채점은 NVIDIA B200의 MIG 1g.45gb 분할 인스턴스에서 서버 하나씩 실행했습니다. |
 | 한국어 점수 | Korean Jev Decision Index v0.2의 전체 82,452문항에서 72.02점을 기록했습니다. 시험 저장소의 공식 score.py로 2026-12-04에 채점했습니다. |
 | 글로벌 점수 | Decision Index 0.3 공개 문항에서 67.63점을 기록했습니다. 시험 키트의 공식 채점 명령으로 2026-12-09에 채점했으며, 모든 요청의 답을 받았습니다(complete: true). |
 | 재현 파일 | 한국어 시험 답안은 GitHub 저장소의 eval/에 있습니다. 글로벌 시험 결과는 Hugging Face dataset Hdatf/decision-index-results에 있습니다. |
@@ -58,6 +61,9 @@ GitHub 저장소에서는 모델 카드, 사용 예제, 모델별 예측 파일,
 | License | Apache 2.0, with the base model NOTICE retained |
 | How to run | Download the weights from Hugging Face and start the bundled HTTP server (source/src/autojev); no Hugging Face hosted inference |
 | Hardware | CUDA GPU recommended; the global index run used NVIDIA B200 MIG 1g.45gb slices in BF16 |
+| Typed Decisions score | Accuracy 0.6905, KL 0.1993, Brier 0.1053, ECE 0.0304 on the test split (2,000 decisions); rescored identically by the maintainer; #33 of 50 in the zero-shot table |
+| Precision and quantization | BF16 weights only (about 9.1 GB); no GGUF, 4-bit or 8-bit release; scores after quantization not measured yet |
+| Inference GPU memory | Not measured yet; BF16 weights are 9,078,531,072 bytes; the global index run used NVIDIA B200 MIG 1g.45gb slices |
 | Korean score | 72.02 on all 82,452 items of Korean Jev Decision Index v0.2 (official score.py, scored on 2026-12-04) |
 | Global score | 67.63 on the Decision Index 0.3 public suite (the kit's official scorer, complete: true, scored on 2026-12-09) |
 | Reproduction files | Korean: eval/ in the GitHub repository; global: Hugging Face dataset Hdatf/decision-index-results |
@@ -72,6 +78,8 @@ Rather than generating free-form text, the model evaluates a given situation and
 - **Input:** Text and up to four images (PNG, JPEG, WEBP). Supports `choice` (up to 255 options), `noul` (yes/no), and `score` (2–10 levels).
 - **Benchmark:** Scored **72.02** on all 82,452 items of Korean Jev Decision Index v0.2 using the benchmark repository's official `score.py`. It outscored all 10 Korean public decision models compared on the same items with the same scoring code and GPU. Prediction files and scoring results are published in `eval/` for rescoring.
 - **Global Decision Index**: 67.63 on the Decision Index 0.3 public suite (the kit's official scorer, `complete: true`, 2026-12-09); base model Adjudex-4B v7: 68.01. Result files: Hugging Face dataset Hdatf/decision-index-results. Leaderboard listing requested in apolinario/decision-index PR #617.
+- **Typed Decisions (official Hugging Face benchmark)**: accuracy 0.6905, KL 0.1993, Brier 0.1053, ECE 0.0304 on the test split; rescored identically by the maintainer; #33 of 50 in the zero-shot table.
+- **Precision**: BF16 weights only (about 9.1 GB); no GGUF, 4-bit or 8-bit release; scores after quantization and inference GPU memory not measured yet.
 - **Reference model:** Jev 1.14 (TypeSafe, via the OpenRouter API) scored 67.75 on the same 82,452 items with the same `score.py`; this model scored 4.27 points higher.
 - **Statistical evaluation:** Paired cluster bootstrap analysis of the pre-calibration checkpoint (70.60, unchanged argmax) yielded a +4.39-point improvement over Adjudex-4B v7 (95% CI: +3.40 to +5.44) and a +6.71-point improvement over nari-decision-9b (95% CI: +5.51 to +7.83).
 - **English capability retention:** Achieved 192 correct answers out of 231 on the public JevBench evaluation, matching the starting model. English policy judgment performance decreased by 0.76 percentage points on a 656-item development set.
@@ -82,6 +90,35 @@ Rather than generating free-form text, the model evaluates a given situation and
 - **License:** Apache License 2.0, with the original model's NOTICE retained. Training dataset licenses are documented below.
 
 Anyone can rescore the prediction files published in `eval/` using the benchmark's official `score.py`. Jev 1.14 API outputs are not included. The benchmark has no official leaderboard, and no third-party rescoring results are available yet.
+
+### Comparable results on official Hugging Face benchmarks
+
+This model also has results on two official Hugging Face benchmarks (benchmark:official), so it can be compared with other decision models on the same items and scoring code, not only on the Korean benchmark.
+
+| Benchmark | This model | Scoring | Leaderboard status (checked 2026-12-11) |
+|---|---|---|---|
+| Typed Decisions ([LocalLLaMA/typed-decisions](https://huggingface.co/datasets/LocalLLaMA/typed-decisions)) | Test split, 400 cases and 2,000 decisions: accuracy 0.6905, KL 0.1993, Brier 0.1053, ECE 0.0304 | The benchmark's official `score_one`; predictions published in `eval/typed-decisions/predictions.jsonl`; the maintainer rescored them and got the same values ([discussion #98](https://huggingface.co/datasets/LocalLLaMA/typed-decisions/discussions/98)) | #33 of 50 in the zero-shot table of the benchmark card; not yet in the Hugging Face leaderboard API |
+| Decision Index 0.3 ([multimodalart/decision-index-leaderboard](https://huggingface.co/datasets/multimodalart/decision-index-leaderboard)) | Public index 67.63 | The kit's official runner and scorer (commit 25c6ec7); results in [Hdatf/decision-index-results](https://huggingface.co/datasets/Hdatf/decision-index-results/tree/main/runs/hdatf-decision-4b-ko-v1) | Submitted ([PR #617](https://github.com/apolinario/decision-index/pull/617)), not yet listed |
+
+**Rows from the Typed Decisions zero-shot table**
+
+| Model | Size | Accuracy ↑ | KL ↓ | Brier ↓ | ECE ↓ | Rank in table |
+|---|---|---|---|---|---|---|
+| Quyet-1.0-Large | 31B | 0.791 | 0.281 | 0.114 | 0.093 | 1 |
+| d3-mini | 4B | 0.743 | 0.319 | 0.123 | 0.047 | 12 |
+| signpost-d-4b | 4.5B | 0.712 | 0.162 | 0.085 | 0.091 | 28 |
+| JEV-35B | 35B MoE | 0.700 | 0.526 | 0.169 | 0.062 | 32 |
+| **hdatf-Decision-4B-ko-v1 (this model)** | 4.5B | **0.6905** | **0.1993** | **0.1053** | **0.0304** | **33** |
+| JEV-27B-VL | 28B | 0.688 | 0.544 | 0.194 | 0.113 | 34 |
+| d1-3B | 3B | 0.656 | 0.286 | 0.144 | 0.037 | 38 |
+
+- Values are from the zero-shot table of the benchmark card ([LocalLLaMA/typed-decisions](https://huggingface.co/datasets/LocalLLaMA/typed-decisions)), re-checked on 2026-12-11. No model in this table was trained on Typed Decisions.
+- Higher accuracy is better; lower KL, Brier and ECE are better.
+- This model's accuracy by question type: yes/no 0.812, choice 0.670, score 0.615 (maintainer's reply).
+- Its KL of 0.1993 is the lowest among rows 29 to 50 of the table.
+- pplx-decider-flash-v1.2 and Adjudex-4B v7 are not in this table.
+
+Area scores and other models on Decision Index 0.3 are in the 'Global Decision Index 0.3' section below.
 
 ### Global Decision Index 0.3 (public suite)
 
@@ -121,6 +158,35 @@ Decision Index is a collection of public benchmarks recast as decision tasks; it
 - GPT-6 Astra was called through the codex CLI, with the system text placed before the input.
 - Measured on 2026-12-10.
 - Sample item IDs, sample scores and the rescoring code are in `eval/sample2102/`. Answer files of the three API models are not published.
+
+## 같은 공식 벤치마크에서 견줄 수 있는 값 / Official benchmarks
+
+이 모델의 점수는 Hugging Face 공식 벤치마크 두 곳에도 공개되어 있습니다(benchmark:official). 한국어 시험뿐 아니라 다른 결정 모델과도 같은 문항과 채점 코드로 비교할 수 있습니다.
+
+| 벤치마크 | 이 모델 값 | 채점 방법 | 순위표 반영(2026-12-11 확인) |
+|---|---|---|---|
+| Typed Decisions ([LocalLLaMA/typed-decisions](https://huggingface.co/datasets/LocalLLaMA/typed-decisions)) | test 400건, 2,000개 결정에서 정확도 0.6905, KL 0.1993, Brier 0.1053, ECE 0.0304입니다. | 시험의 공식 채점 함수인 score_one으로 채점했습니다. 예측 파일 eval/typed-decisions/predictions.jsonl을 공개했으며, 시험 운영자가 다시 채점해 같은 값을 확인했습니다([게시판 98번](https://huggingface.co/datasets/LocalLLaMA/typed-decisions/discussions/98)). | 시험 카드의 zero-shot 표 50개 가운데 33위입니다. Hugging Face 순위 API에는 아직 반영되지 않았습니다. |
+| Decision Index 0.3 ([multimodalart/decision-index-leaderboard](https://huggingface.co/datasets/multimodalart/decision-index-leaderboard)) | 공개 문항 점수는 67.63입니다. | 키트의 공식 실행 코드와 채점 코드(commit 25c6ec7)로 채점했습니다. 결과 파일은 Hugging Face dataset [Hdatf/decision-index-results](https://huggingface.co/datasets/Hdatf/decision-index-results/tree/main/runs/hdatf-decision-4b-ko-v1)에 있습니다. | 신청했고([PR #617](https://github.com/apolinario/decision-index/pull/617)), 반영 전입니다. |
+
+**Typed Decisions zero-shot 표에서 가져온 줄**
+
+| 모델 | 크기 | 정확도 ↑ | KL ↓ | Brier ↓ | ECE ↓ | 표 순위 |
+|---|---|---|---|---|---|---|
+| Quyet-1.0-Large | 31B | 0.791 | 0.281 | 0.114 | 0.093 | 1 |
+| d3-mini | 4B | 0.743 | 0.319 | 0.123 | 0.047 | 12 |
+| signpost-d-4b | 4.5B | 0.712 | 0.162 | 0.085 | 0.091 | 28 |
+| JEV-35B | 35B MoE | 0.700 | 0.526 | 0.169 | 0.062 | 32 |
+| **hdatf-Decision-4B-ko-v1 (Ours)** | 4.5B | **0.6905** | **0.1993** | **0.1053** | **0.0304** | **33** |
+| JEV-27B-VL | 28B | 0.688 | 0.544 | 0.194 | 0.113 | 34 |
+| d1-3B | 3B | 0.656 | 0.286 | 0.144 | 0.037 | 38 |
+
+- 값은 시험 카드([LocalLLaMA/typed-decisions](https://huggingface.co/datasets/LocalLLaMA/typed-decisions))의 zero-shot 표에서 가져왔으며, 2026-12-11에 다시 열어 확인했습니다. 이 표의 모델은 모두 Typed Decisions 학습 자료를 사용하지 않았습니다.
+- 정확도는 높을수록 좋고, KL, Brier, ECE는 낮을수록 좋습니다.
+- 이 모델의 유형별 정확도는 예, 아니요 0.812, 보기 고르기 0.670, 점수 0.615입니다(운영자 답글).
+- 이 모델의 KL 0.1993은 표의 29위부터 50위 모델 가운데 가장 낮습니다.
+- pplx-decider-flash-v1.2와 Adjudex-4B v7은 이 표에 없습니다.
+
+Decision Index 0.3의 다섯 영역 값과 다른 모델 값은 아래 '글로벌 Decision Index 0.3 결과' 절에 있습니다.
 
 ## 글로벌 Decision Index 0.3 결과 (공개 문항) / Global Decision Index 0.3
 
@@ -454,6 +520,20 @@ python -m autojev.server
 | Free-form Text Generation | 미지원 |
 | Decision Probability Output | 지원 |
 
+### 정밀도와 양자화 / Precision & Quantization
+
+- 정밀도와 양자화 판: BF16 가중치만 공개합니다(약 9.1GB). GGUF, 4bit, 8bit 판은 내지 않았습니다. 양자화했을 때의 점수는 측정 전입니다.
+- 추론 GPU 메모리: 측정 전입니다. BF16 가중치는 9,078,531,072바이트입니다. 글로벌 지수 채점은 NVIDIA B200의 MIG 1g.45gb 분할 인스턴스에서 서버 하나씩 실행했습니다.
+- 함께 제공하는 서빙 코드는 CUDA GPU에서 BF16으로 실행합니다.
+- 2026-12-11 기준 Hugging Face에서 이 모델을 양자화한 파생 모델은 0개입니다.
+- 일반 GGUF 변환 도구와 llama.cpp로 이 모델이 실행되는지는 확인하지 않았습니다. 이 모델은 마지막 token의 hidden에 readout을 붙여 보기마다 확률을 계산하는 구조입니다.
+
+- Precision and quantized releases: only BF16 weights are published (about 9.1 GB). There is no GGUF, 4-bit or 8-bit release. Scores after quantization: not measured yet.
+- Inference GPU memory: not measured yet. The BF16 weights are 9,078,531,072 bytes. The global index run used one server per NVIDIA B200 MIG 1g.45gb slice.
+- The bundled serving code runs in BF16 on a CUDA GPU.
+- As of 2026-12-11, Hugging Face lists 0 quantized derivatives of this model.
+- Whether generic GGUF conversion tools and llama.cpp can run this model has not been checked. The model puts a readout on the last token's hidden state to return one probability per option.
+
 ### 활용 분야 / Use Cases
 
 - **Intelligent Routing:** 고객 문의 분류, 담당 부서 배정 및 업무 라우팅
@@ -602,6 +682,14 @@ Apache 2.0입니다. Hugging Face에서 BF16 가중치(약 9.1GB)를 받아 함�
 
 두 모델 모두 Qwen3.5-4B 기반 결정 모델이며, Apache 2.0 라이선스를 따르고 글과 그림을 입력으로 받습니다. Decision Index 0.3 공개 점수는 이 모델이 67.63점, pplx-decider-flash-v1.2가 60.06점입니다. 순위표에는 60.06점으로 표시되지만, 모델 카드에는 60.05점으로 기재돼 있습니다. pplx-decider-flash-v1.2의 모델 카드에는 Vision Decision Index 0.3 공개 점수 72.53점이 있습니다. 이 모델의 그림 시험 점수는 아직 없습니다. pplx-decider-flash-v1.2는 한 요청에 포함된 여러 질문을 한 번에 처리하고, 최대 262,144 token을 입력받습니다. 학습에 쓴 입력은 약 32k token까지입니다. 이 모델은 한국어 판단 시험인 Korean Jev Decision Index에서 72.02점을 받았습니다. HDATF는 pplx-decider-flash-v1.2를 이 시험으로 재지 않았습니다.
 
+**다른 모델과 같은 시험으로 견줄 수 있나요?**
+
+견줄 수 있습니다. Hugging Face 공식 벤치마크 Typed Decisions에서 정확도 0.6905를 받았습니다(test 2,000결정). 시험 운영자가 재채점해 같은 값을 확인했습니다. 시험 카드의 zero-shot 표에서는 50개 중 33위입니다. Decision Index 0.3 공개 문항에서는 67.63점을 받았으며, 순위표 반영을 신청한 상태입니다.
+
+**양자화 판(GGUF, 4bit, 8bit)이 있나요?**
+
+없습니다. BF16 가중치(약 9.1GB)만 공개했으며, 양자화했을 때의 점수와 추론 GPU 메모리는 측정 전입니다. 같은 Qwen3.5-4B 기반의 pplx-decider-flash-v1.2는 Perplexity에서 Q8_0 GGUF 판(5.16GB)을 별도로 공개했습니다.
+
 ### FAQ (English)
 
 **Does the model take images as input?**
@@ -623,6 +711,14 @@ Apache 2.0. Download the BF16 weights (about 9.1 GB) from Hugging Face and run t
 **How does it differ from pplx-decider-flash-v1.2?**
 
 Both are Qwen3.5-4B-based decision models under Apache 2.0 that accept text and images. On the Decision Index 0.3 public suite, this model scores 67.63 and pplx-decider-flash-v1.2 scores 60.06 on the leaderboard (60.05 on its model card). The pplx-decider-flash-v1.2 card reports 72.53 on the Vision Decision Index 0.3 public suite; this model has no vision benchmark score yet. pplx-decider-flash-v1.2 reads all questions of a request together and accepts up to 262,144 tokens (trained on inputs of up to about 32k tokens). This model scored 72.02 on the Korean Jev Decision Index; HDATF has not run pplx-decider-flash-v1.2 on that benchmark.
+
+**Can it be compared with other models on the same benchmarks?**
+
+Yes. On the official Hugging Face benchmark Typed Decisions it scored 0.6905 accuracy (test split, 2,000 decisions), and the benchmark maintainer rescored the predictions and got the same values; it is #33 of 50 in the zero-shot table. On the Decision Index 0.3 public suite it scored 67.63, and its leaderboard listing has been requested.
+
+**Is there a quantized release (GGUF, 4-bit, 8-bit)?**
+
+No. Only BF16 weights (about 9.1 GB) are published; scores after quantization and inference GPU memory are not measured yet. pplx-decider-flash-v1.2, built on the same Qwen3.5-4B, has a separate Q8_0 GGUF release (5.16 GB) from Perplexity.
 
 ---
 
