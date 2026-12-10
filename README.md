@@ -44,7 +44,7 @@ Anyone can rescore the prediction files published in `eval/` using the benchmark
 
 | Model | Sample index | Full 82,452-item index | Knowledge & reasoning | Language understanding | Retrieval & classification | Tool use | Response preference |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| $\color{#D9480F}{\textsf{Claude Fable 5.2 (thinking: high)}}$ | $\color{#D9480F}{\textsf{82.68}}$ | $\color{#D9480F}{\textsf{not measured}}$ | $\color{#D9480F}{\textsf{97.59}}$ | $\color{#D9480F}{\textsf{78.04}}$ | $\color{#D9480F}{\textsf{55.63}}$ | $\color{#D9480F}{\textsf{100.00}}$ | $\color{#D9480F}{\textsf{78.67}}$ |
+| $\color{#D9480F}{\textsf{Claude}}$ $\color{#D9480F}{\textsf{Fable}}$ $\color{#D9480F}{\textsf{5.2}}$ $\color{#D9480F}{\textsf{(thinking:}}$ $\color{#D9480F}{\textsf{high)}}$ | $\color{#D9480F}{\textsf{82.68}}$ | $\color{#D9480F}{\textsf{not}}$ $\color{#D9480F}{\textsf{measured}}$ | $\color{#D9480F}{\textsf{97.59}}$ | $\color{#D9480F}{\textsf{78.04}}$ | $\color{#D9480F}{\textsf{55.63}}$ | $\color{#D9480F}{\textsf{100.00}}$ | $\color{#D9480F}{\textsf{78.67}}$ |
 | Claude Opus 5.5 (thinking: high) | 82.38 | not measured | 97.05 | 75.75 | 53.34 | 99.74 | 88.00 |
 | GPT-6 Astra (reasoning: high) | 80.71 | not measured | 97.29 | 71.62 | 51.14 | 100.00 | 85.33 |
 | **hdatf-Decision-4B-ko-v1 (this model)** | **72.53** | **72.02** | 57.81 | 71.27 | 71.03 | 99.28 | 68.00 |
@@ -99,7 +99,7 @@ Anyone can rescore the prediction files published in `eval/` using the benchmark
 
 | 모델 | 표본 지수 | 전체 82,452문항 지수 | 지식과 추론 | 언어 이해 | 검색과 분류 | 도구 사용 | 응답 선호 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| $\color{#D9480F}{\textsf{Claude Fable 5.2 (thinking: high)}}$ | $\color{#D9480F}{\textsf{82.68}}$ | $\color{#D9480F}{\textsf{측정하지 않음}}$ | $\color{#D9480F}{\textsf{97.59}}$ | $\color{#D9480F}{\textsf{78.04}}$ | $\color{#D9480F}{\textsf{55.63}}$ | $\color{#D9480F}{\textsf{100.00}}$ | $\color{#D9480F}{\textsf{78.67}}$ |
+| $\color{#D9480F}{\textsf{Claude}}$ $\color{#D9480F}{\textsf{Fable}}$ $\color{#D9480F}{\textsf{5.2}}$ $\color{#D9480F}{\textsf{(thinking:}}$ $\color{#D9480F}{\textsf{high)}}$ | $\color{#D9480F}{\textsf{82.68}}$ | $\color{#D9480F}{\textsf{측정하지}}$ $\color{#D9480F}{\textsf{않음}}$ | $\color{#D9480F}{\textsf{97.59}}$ | $\color{#D9480F}{\textsf{78.04}}$ | $\color{#D9480F}{\textsf{55.63}}$ | $\color{#D9480F}{\textsf{100.00}}$ | $\color{#D9480F}{\textsf{78.67}}$ |
 | Claude Opus 5.5 (thinking: high) | 82.38 | 측정하지 않음 | 97.05 | 75.75 | 53.34 | 99.74 | 88.00 |
 | GPT-6 Astra (reasoning: high) | 80.71 | 측정하지 않음 | 97.29 | 71.62 | 51.14 | 100.00 | 85.33 |
 | **hdatf-Decision-4B-ko-v1 (Ours)** | **72.53** | **72.02** | 57.81 | 71.27 | 71.03 | 99.28 | 68.00 |
