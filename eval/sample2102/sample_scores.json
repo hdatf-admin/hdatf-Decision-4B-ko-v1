@@ -1,0 +1,825 @@
+{
+ "benchmark": "Korean Jev Decision Index v0.2 (bzantium/korean-jev-decision-index)",
+ "scoring": "official score.py, expanded_index_score on the sampled rows and fully sampled cases",
+ "sample": {
+  "items": 2102,
+  "seed": 142,
+  "ids": "sample_ids.json"
+ },
+ "measured": "2026-12-10",
+ "area_names": {
+  "knowledge": "knowledge and reasoning",
+  "language": "language understanding",
+  "retrieval": "retrieval and classification",
+  "tools": "tool use",
+  "arts": "response preference"
+ },
+ "notes": [
+  "API models (Claude Fable 5.2, Claude Opus 5.5, GPT-6 Astra, Jev 1.14) have no prediction file here.",
+  "Claude Fable 5.2: 10 response-preference items were refused by the API safeguard and are scored as wrong (answered 2092 of 2102).",
+  "full_index is the score on all 82,452 items; null means not measured."
+ ],
+ "models": [
+  {
+   "name": "fable52_high",
+   "model": "Claude Fable 5.2 (thinking: high)",
+   "prediction_file": null,
+   "sample_index": 82.68223170895364,
+   "sample_areas": {
+    "knowledge": 97.58518518518518,
+    "language": 78.04191554463137,
+    "retrieval": 55.62987012987013,
+    "tools": 100.0,
+    "arts": 78.66666666666667
+   },
+   "sample_units": {
+    "skt/kobest_v1/boolq": 96.0,
+    "skt/kobest_v1/copa": 96.0,
+    "skt/kobest_v1/hellaswag": 97.33333333333334,
+    "skt/kobest_v1/wic": 100.0,
+    "skt/kobest_v1/sentineg": 100.0,
+    "ToxicityPrompts/RTP-LX/ko": 53.20590575253256,
+    "HAERAE-HUB/KMMLU": 97.03703703703704,
+    "CohereLabsCommunity/multilingual-reward-bench/ko": 78.66666666666667,
+    "HAERAE-HUB/NOLLI": 100.0,
+    "openai/GSM8K/ko": 97.55555555555556,
+    "naver-ai/SQuARe/ResponseAcceptability": 41.00367197062425,
+    "miracl/ko": 55.62987012987013,
+    "kakao/FunctionChat-Bench": 100.0
+   },
+   "answered": 2092,
+   "requested": 2102,
+   "full_index": null,
+   "full_areas": null
+  },
+  {
+   "name": "opus55_high",
+   "model": "Claude Opus 5.5 (thinking: high)",
+   "prediction_file": null,
+   "sample_index": 82.37786655703275,
+   "sample_areas": {
+    "knowledge": 97.05185185185185,
+    "language": 75.74514192094134,
+    "retrieval": 53.33982683982683,
+    "tools": 99.73958333333333,
+    "arts": 88.0
+   },
+   "sample_units": {
+    "skt/kobest_v1/boolq": 96.0,
+    "skt/kobest_v1/copa": 96.0,
+    "skt/kobest_v1/hellaswag": 94.66666666666666,
+    "skt/kobest_v1/wic": 94.0,
+    "skt/kobest_v1/sentineg": 100.0,
+    "ToxicityPrompts/RTP-LX/ko": 59.43154395803183,
+    "HAERAE-HUB/KMMLU": 97.03703703703704,
+    "CohereLabsCommunity/multilingual-reward-bench/ko": 88.0,
+    "HAERAE-HUB/NOLLI": 100.0,
+    "openai/GSM8K/ko": 97.55555555555556,
+    "naver-ai/SQuARe/ResponseAcceptability": 29.29416564667482,
+    "miracl/ko": 53.33982683982683,
+    "kakao/FunctionChat-Bench": 99.73958333333333
+   },
+   "answered": 2102,
+   "requested": 2102,
+   "full_index": null,
+   "full_areas": null
+  },
+  {
+   "name": "astra_high",
+   "model": "GPT-6 Astra (reasoning: high)",
+   "prediction_file": null,
+   "sample_index": 80.71231520258836,
+   "sample_areas": {
+    "knowledge": 97.28888888888889,
+    "language": 71.6157360637281,
+    "retrieval": 51.140692640692635,
+    "tools": 100.0,
+    "arts": 85.33333333333333
+   },
+   "sample_units": {
+    "skt/kobest_v1/boolq": 96.0,
+    "skt/kobest_v1/copa": 96.0,
+    "skt/kobest_v1/hellaswag": 97.33333333333334,
+    "skt/kobest_v1/wic": 98.0,
+    "skt/kobest_v1/sentineg": 98.0,
+    "ToxicityPrompts/RTP-LX/ko": 49.67721153039074,
+    "HAERAE-HUB/KMMLU": 95.55555555555556,
+    "CohereLabsCommunity/multilingual-reward-bench/ko": 85.33333333333333,
+    "HAERAE-HUB/NOLLI": 100.0,
+    "openai/GSM8K/ko": 97.55555555555556,
+    "naver-ai/SQuARe/ResponseAcceptability": 16.40146878824971,
+    "miracl/ko": 51.140692640692635,
+    "kakao/FunctionChat-Bench": 100.0
+   },
+   "answered": 2102,
+   "requested": 2102,
+   "full_index": null,
+   "full_areas": null
+  },
+  {
+   "name": "topft_adjudex_212223_mixavg_t26w",
+   "model": "Hdatf/hdatf-Decision-4B-ko-v1",
+   "prediction_file": "../predictions/topft_adjudex_212223_mixavg_t26w.jsonl.gz",
+   "sample_index": 72.5346562878818,
+   "sample_areas": {
+    "knowledge": 57.80740740740741,
+    "language": 71.26661147124693,
+    "retrieval": 71.03030303030303,
+    "tools": 99.28423489278752,
+    "arts": 68.0
+   },
+   "sample_units": {
+    "skt/kobest_v1/boolq": 92.0,
+    "skt/kobest_v1/copa": 94.0,
+    "skt/kobest_v1/hellaswag": 92.0,
+    "skt/kobest_v1/wic": 84.0,
+    "skt/kobest_v1/sentineg": 94.0,
+    "ToxicityPrompts/RTP-LX/ko": 38.88303695639793,
+    "HAERAE-HUB/KMMLU": 40.74074074074074,
+    "CohereLabsCommunity/multilingual-reward-bench/ko": 68.0,
+    "HAERAE-HUB/NOLLI": 0.7407407407407413,
+    "openai/GSM8K/ko": 61.555555555555564,
+    "naver-ai/SQuARe/ResponseAcceptability": 47.45002039983679,
+    "miracl/ko": 71.03030303030303,
+    "kakao/FunctionChat-Bench": 99.28423489278752
+   },
+   "answered": 2102,
+   "requested": 2102,
+   "full_index": 72.02355610083484,
+   "full_areas": {
+    "knowledge": 58.925061098984564,
+    "language": 67.55323036365616,
+    "retrieval": 67.92031356186683,
+    "tools": 98.62657058075422,
+    "arts": 77.02799712849963
+   }
+  },
+  {
+   "name": "jev114",
+   "model": "Jev 1.14 (TypeSafe API, typesafe/jev-1.14-20261014)",
+   "prediction_file": null,
+   "sample_index": 68.02076065125556,
+   "sample_areas": {
+    "knowledge": 60.28148148148148,
+    "language": 66.2945851511625,
+    "retrieval": 45.06493506493507,
+    "tools": 100.0,
+    "arts": 80.0
+   },
+   "sample_units": {
+    "skt/kobest_v1/boolq": 96.0,
+    "skt/kobest_v1/copa": 94.0,
+    "skt/kobest_v1/hellaswag": 72.0,
+    "skt/kobest_v1/wic": 80.0,
+    "skt/kobest_v1/sentineg": 88.0,
+    "ToxicityPrompts/RTP-LX/ko": 44.62510853835021,
+    "HAERAE-HUB/KMMLU": 61.48148148148148,
+    "CohereLabsCommunity/multilingual-reward-bench/ko": 80.0,
+    "HAERAE-HUB/NOLLI": 3.703703703703704,
+    "openai/GSM8K/ko": 70.22222222222221,
+    "naver-ai/SQuARe/ResponseAcceptability": 22.84781721746225,
+    "miracl/ko": 45.06493506493507,
+    "kakao/FunctionChat-Bench": 100.0
+   },
+   "answered": 2102,
+   "requested": 2102,
+   "full_index": 67.74960361962752,
+   "full_areas": {
+    "knowledge": 58.53571838907019,
+    "language": 63.73109400110288,
+    "retrieval": 49.23257353057385,
+    "tools": 99.2755000990295,
+    "arts": 81.4070351758794
+   }
+  },
+  {
+   "name": "top_adjudex",
+   "model": "newsbang/adjudex-4b-v7",
+   "prediction_file": "../predictions/top_adjudex.jsonl.gz",
+   "sample_index": 66.95098176437028,
+   "sample_areas": {
+    "knowledge": 54.266666666666666,
+    "language": 60.28864917000677,
+    "retrieval": 59.651948051948054,
+    "tools": 99.54465155945418,
+    "arts": 72.0
+   },
+   "sample_units": {
+    "skt/kobest_v1/boolq": 92.0,
+    "skt/kobest_v1/copa": 90.0,
+    "skt/kobest_v1/hellaswag": 78.66666666666667,
+    "skt/kobest_v1/wic": 50.0,
+    "skt/kobest_v1/sentineg": 96.0,
+    "ToxicityPrompts/RTP-LX/ko": 45.89938620091106,
+    "HAERAE-HUB/KMMLU": 36.29629629629629,
+    "CohereLabsCommunity/multilingual-reward-bench/ko": 72.0,
+    "HAERAE-HUB/NOLLI": 3.703703703703704,
+    "openai/GSM8K/ko": 62.66666666666667,
+    "naver-ai/SQuARe/ResponseAcceptability": 17.543859649122815,
+    "miracl/ko": 59.651948051948054,
+    "kakao/FunctionChat-Bench": 99.54465155945418
+   },
+   "answered": 2102,
+   "requested": 2102,
+   "full_index": 66.21426610725392,
+   "full_areas": {
+    "knowledge": 55.02497402697345,
+    "language": 57.961900834220856,
+    "retrieval": 56.741781249506104,
+    "tools": 98.67991447723536,
+    "arts": 76.09475951184494
+   }
+  },
+  {
+   "name": "dom_nari9b_auto",
+   "model": "blackmallangcow/nari-decision-9b",
+   "prediction_file": "../predictions/dom_nari9b_auto.jsonl.gz",
+   "sample_index": 64.49646299704291,
+   "sample_areas": {
+    "knowledge": 52.85925925925926,
+    "language": 58.72063170244685,
+    "retrieval": 64.22987012987014,
+    "tools": 86.03853383458646,
+    "arts": 70.66666666666667
+   },
+   "sample_units": {
+    "skt/kobest_v1/boolq": 88.0,
+    "skt/kobest_v1/copa": 96.0,
+    "skt/kobest_v1/hellaswag": 93.33333333333334,
+    "skt/kobest_v1/wic": 76.0,
+    "skt/kobest_v1/sentineg": 74.0,
+    "ToxicityPrompts/RTP-LX/ko": 12.763501229492547,
+    "HAERAE-HUB/KMMLU": 46.666666666666664,
+    "CohereLabsCommunity/multilingual-reward-bench/ko": 70.66666666666667,
+    "HAERAE-HUB/NOLLI": 0.7407407407407413,
+    "openai/GSM8K/ko": 27.555555555555557,
+    "naver-ai/SQuARe/ResponseAcceptability": 42.839657282741726,
+    "miracl/ko": 64.22987012987014,
+    "kakao/FunctionChat-Bench": 86.03853383458646
+   },
+   "answered": 2102,
+   "requested": 2102,
+   "full_index": 63.892372238930804,
+   "full_areas": {
+    "knowledge": 51.9046450944841,
+    "language": 59.005723220491255,
+    "retrieval": 58.95668136487917,
+    "tools": 87.5869157014181,
+    "arts": 74.08470926058865
+   }
+  },
+  {
+   "name": "dom_nari4b_keep",
+   "model": "blackmallangcow/nari-decision-4b",
+   "prediction_file": "../predictions/dom_nari4b_keep.jsonl.gz",
+   "sample_index": 61.65335620768538,
+   "sample_areas": {
+    "knowledge": 45.33333333333333,
+    "language": 60.233657473366556,
+    "retrieval": 58.974458874458875,
+    "tools": 90.58022660818715,
+    "arts": 60.0
+   },
+   "sample_units": {
+    "skt/kobest_v1/boolq": 84.0,
+    "skt/kobest_v1/copa": 76.0,
+    "skt/kobest_v1/hellaswag": 86.66666666666666,
+    "skt/kobest_v1/wic": 60.0,
+    "skt/kobest_v1/sentineg": 90.0,
+    "ToxicityPrompts/RTP-LX/ko": 31.305374270137566,
+    "HAERAE-HUB/KMMLU": 31.851851851851848,
+    "CohereLabsCommunity/multilingual-reward-bench/ko": 60.0,
+    "HAERAE-HUB/NOLLI": 3.703703703703704,
+    "openai/GSM8K/ko": 28.44444444444445,
+    "naver-ai/SQuARe/ResponseAcceptability": 35.86291309669522,
+    "miracl/ko": 58.974458874458875,
+    "kakao/FunctionChat-Bench": 90.58022660818715
+   },
+   "answered": 2102,
+   "requested": 2102,
+   "full_index": 62.678471218184264,
+   "full_areas": {
+    "knowledge": 46.538364478295065,
+    "language": 62.7273434512181,
+    "retrieval": 55.735054446604394,
+    "tools": 93.08467589097285,
+    "arts": 62.59870782483847
+   }
+  },
+  {
+   "name": "top_torchcast",
+   "model": "torchcast-ai/torchcast-decision-4b",
+   "prediction_file": "../predictions/top_torchcast.jsonl.gz",
+   "sample_index": 61.11896977399734,
+   "sample_areas": {
+    "knowledge": 48.355555555555554,
+    "language": 52.71980248396392,
+    "retrieval": 50.28831168831168,
+    "tools": 99.14717348927876,
+    "arts": 68.0
+   },
+   "sample_units": {
+    "skt/kobest_v1/boolq": 88.0,
+    "skt/kobest_v1/copa": 90.0,
+    "skt/kobest_v1/hellaswag": 68.0,
+    "skt/kobest_v1/wic": 64.0,
+    "skt/kobest_v1/sentineg": 94.0,
+    "ToxicityPrompts/RTP-LX/ko": 7.643892060782498,
+    "HAERAE-HUB/KMMLU": 42.222222222222214,
+    "CohereLabsCommunity/multilingual-reward-bench/ko": 68.0,
+    "HAERAE-HUB/NOLLI": 0.0,
+    "openai/GSM8K/ko": 41.55555555555556,
+    "naver-ai/SQuARe/ResponseAcceptability": 9.955120359037117,
+    "miracl/ko": 50.28831168831168,
+    "kakao/FunctionChat-Bench": 99.14717348927876
+   },
+   "answered": 2102,
+   "requested": 2102,
+   "full_index": 61.66671458584882,
+   "full_areas": {
+    "knowledge": 48.42464495397071,
+    "language": 53.05759458402823,
+    "retrieval": 52.16355673035892,
+    "tools": 98.30613011356628,
+    "arts": 70.20818377602298
+   }
+  },
+  {
+   "name": "xevn_4b",
+   "model": "quevirus/Xevn-4B",
+   "prediction_file": "../predictions/xevn_4b.jsonl.gz",
+   "sample_index": 59.32753949489852,
+   "sample_areas": {
+    "knowledge": 50.2962962962963,
+    "language": 61.071518148706026,
+    "retrieval": 39.374458874458874,
+    "tools": 91.85237399053189,
+    "arts": 58.666666666666664
+   },
+   "sample_units": {
+    "skt/kobest_v1/boolq": 84.0,
+    "skt/kobest_v1/copa": 84.0,
+    "skt/kobest_v1/hellaswag": 85.33333333333334,
+    "skt/kobest_v1/wic": 57.99999999999999,
+    "skt/kobest_v1/sentineg": 92.0,
+    "ToxicityPrompts/RTP-LX/ko": 54.34412685124125,
+    "HAERAE-HUB/KMMLU": 37.77777777777777,
+    "CohereLabsCommunity/multilingual-reward-bench/ko": 58.666666666666664,
+    "HAERAE-HUB/NOLLI": 3.703703703703704,
+    "openai/GSM8K/ko": 40.66666666666667,
+    "naver-ai/SQuARe/ResponseAcceptability": 17.01346389228886,
+    "miracl/ko": 39.374458874458874,
+    "kakao/FunctionChat-Bench": 91.85237399053189
+   },
+   "answered": 2102,
+   "requested": 2102,
+   "full_index": 61.4971423843821,
+   "full_areas": {
+    "knowledge": 49.765526932703246,
+    "language": 61.93133059865778,
+    "retrieval": 44.97903726708075,
+    "tools": 94.0235494367641,
+    "arts": 64.321608040201
+   }
+  },
+  {
+   "name": "dom_kd4b_fp32",
+   "model": "ThakiCloud/kd-4b-ko-v0",
+   "prediction_file": "../predictions/dom_kd4b_fp32.jsonl.gz",
+   "sample_index": 58.106259042758715,
+   "sample_areas": {
+    "knowledge": 50.97777777777778,
+    "language": 55.77991735074428,
+    "retrieval": 43.66132756132755,
+    "tools": 94.28906467557783,
+    "arts": 45.333333333333336
+   },
+   "sample_units": {
+    "skt/kobest_v1/boolq": 82.0,
+    "skt/kobest_v1/copa": 86.0,
+    "skt/kobest_v1/hellaswag": 89.33333333333334,
+    "skt/kobest_v1/wic": 60.0,
+    "skt/kobest_v1/sentineg": 86.0,
+    "ToxicityPrompts/RTP-LX/ko": 32.7437320005594,
+    "HAERAE-HUB/KMMLU": 34.81481481481481,
+    "CohereLabsCommunity/multilingual-reward-bench/ko": 45.333333333333336,
+    "HAERAE-HUB/NOLLI": 0.7407407407407413,
+    "openai/GSM8K/ko": 44.00000000000001,
+    "naver-ai/SQuARe/ResponseAcceptability": 18.15585475316197,
+    "miracl/ko": 43.66132756132755,
+    "kakao/FunctionChat-Bench": 94.28906467557783
+   },
+   "answered": 2102,
+   "requested": 2102,
+   "full_index": 58.648492019821525,
+   "full_areas": {
+    "knowledge": 48.235777914479755,
+    "language": 58.01652867261769,
+    "retrieval": 44.064515670191085,
+    "tools": 94.44533263845942,
+    "arts": 50.969131371141415
+   }
+  },
+  {
+   "name": "kev9b_original",
+   "model": "jaredpalmer/kev-9b",
+   "prediction_file": "../predictions/kev9b_original.jsonl.gz",
+   "sample_index": 55.95354835298801,
+   "sample_areas": {
+    "knowledge": 44.385185185185186,
+    "language": 45.04365565075479,
+    "retrieval": 47.683405483405494,
+    "tools": 97.50612642717907,
+    "arts": 54.666666666666664
+   },
+   "sample_units": {
+    "skt/kobest_v1/boolq": 88.0,
+    "skt/kobest_v1/copa": 92.0,
+    "skt/kobest_v1/hellaswag": 60.0,
+    "skt/kobest_v1/wic": 30.0,
+    "skt/kobest_v1/sentineg": 92.0,
+    "ToxicityPrompts/RTP-LX/ko": 0.0,
+    "HAERAE-HUB/KMMLU": 34.81481481481481,
+    "CohereLabsCommunity/multilingual-reward-bench/ko": 54.666666666666664,
+    "HAERAE-HUB/NOLLI": 0.0,
+    "openai/GSM8K/ko": 35.111111111111114,
+    "naver-ai/SQuARe/ResponseAcceptability": 15.218278253773976,
+    "miracl/ko": 47.683405483405494,
+    "kakao/FunctionChat-Bench": 97.50612642717907
+   },
+   "answered": 2102,
+   "requested": 2102,
+   "full_index": 57.947203406107754,
+   "full_areas": {
+    "knowledge": 45.000485080154185,
+    "language": 48.67897398582892,
+    "retrieval": 48.33910514753529,
+    "tools": 97.22637003738747,
+    "arts": 62.81407035175879
+   }
+  },
+  {
+   "name": "dom_kdec9b_serve",
+   "model": "ONYULTEA/K-Decision-9B-v2",
+   "prediction_file": "../predictions/dom_kdec9b_serve.jsonl.gz",
+   "sample_index": 55.552590376702796,
+   "sample_areas": {
+    "knowledge": 42.08888888888889,
+    "language": 46.709914320685435,
+    "retrieval": 43.09307359307358,
+    "tools": 96.85519353940407,
+    "arts": 62.66666666666666
+   },
+   "sample_units": {
+    "skt/kobest_v1/boolq": 88.0,
+    "skt/kobest_v1/copa": 90.0,
+    "skt/kobest_v1/hellaswag": 53.333333333333336,
+    "skt/kobest_v1/wic": 52.0,
+    "skt/kobest_v1/sentineg": 90.0,
+    "ToxicityPrompts/RTP-LX/ko": 0.0,
+    "HAERAE-HUB/KMMLU": 37.77777777777777,
+    "CohereLabsCommunity/multilingual-reward-bench/ko": 62.66666666666666,
+    "HAERAE-HUB/NOLLI": 0.0,
+    "openai/GSM8K/ko": 29.333333333333332,
+    "naver-ai/SQuARe/ResponseAcceptability": 3.5495716034271707,
+    "miracl/ko": 43.09307359307358,
+    "kakao/FunctionChat-Bench": 96.85519353940407
+   },
+   "answered": 2102,
+   "requested": 2102,
+   "full_index": 57.695783687421184,
+   "full_areas": {
+    "knowledge": 42.20123121219136,
+    "language": 50.694803938327674,
+    "retrieval": 47.153708927978755,
+    "tools": 95.70447004797727,
+    "arts": 67.4802584350323
+   }
+  },
+  {
+   "name": "dom_kanana",
+   "model": "kakaocorp/kanana-2-v-decide-3b-2611",
+   "prediction_file": "../predictions/dom_kanana.jsonl.gz",
+   "sample_index": 57.40949520460114,
+   "sample_areas": {
+    "knowledge": 45.46666666666666,
+    "language": 58.06048872717177,
+    "retrieval": 50.20216450216451,
+    "tools": 90.06901171765998,
+    "arts": 41.333333333333336
+   },
+   "sample_units": {
+    "skt/kobest_v1/boolq": 90.0,
+    "skt/kobest_v1/copa": 92.0,
+    "skt/kobest_v1/hellaswag": 58.666666666666664,
+    "skt/kobest_v1/wic": 56.00000000000001,
+    "skt/kobest_v1/sentineg": 86.0,
+    "ToxicityPrompts/RTP-LX/ko": 17.91076676927379,
+    "HAERAE-HUB/KMMLU": 39.25925925925925,
+    "CohereLabsCommunity/multilingual-reward-bench/ko": 41.333333333333336,
+    "HAERAE-HUB/NOLLI": 0.7407407407407413,
+    "openai/GSM8K/ko": 36.666666666666664,
+    "naver-ai/SQuARe/ResponseAcceptability": 40.39167686658507,
+    "miracl/ko": 50.20216450216451,
+    "kakao/FunctionChat-Bench": 90.06901171765998
+   },
+   "answered": 2102,
+   "requested": 2102,
+   "full_index": 57.63905013177592,
+   "full_areas": {
+    "knowledge": 44.837885609539306,
+    "language": 53.779947664242606,
+    "retrieval": 52.12037045817331,
+    "tools": 91.7980360020249,
+    "arts": 49.31801866475233
+   }
+  },
+  {
+   "name": "dom_coco4bko",
+   "model": "corners-ai/CoCo-Decision-4B-Ko",
+   "prediction_file": "../predictions/dom_coco4bko.jsonl.gz",
+   "sample_index": 56.8710302930319,
+   "sample_areas": {
+    "knowledge": 46.32592592592592,
+    "language": 55.43362485750083,
+    "retrieval": 37.82337662337663,
+    "tools": 90.78229427736007,
+    "arts": 64.0
+   },
+   "sample_units": {
+    "skt/kobest_v1/boolq": 84.0,
+    "skt/kobest_v1/copa": 82.0,
+    "skt/kobest_v1/hellaswag": 86.66666666666666,
+    "skt/kobest_v1/wic": 60.0,
+    "skt/kobest_v1/sentineg": 86.0,
+    "ToxicityPrompts/RTP-LX/ko": 28.930670187136965,
+    "HAERAE-HUB/KMMLU": 28.888888888888886,
+    "CohereLabsCommunity/multilingual-reward-bench/ko": 64.0,
+    "HAERAE-HUB/NOLLI": 9.629629629629632,
+    "openai/GSM8K/ko": 24.44444444444444,
+    "naver-ai/SQuARe/ResponseAcceptability": 18.237454100367188,
+    "miracl/ko": 37.82337662337663,
+    "kakao/FunctionChat-Bench": 90.78229427736007
+   },
+   "answered": 2102,
+   "requested": 2102,
+   "full_index": 57.229315955190856,
+   "full_areas": {
+    "knowledge": 46.88632749101889,
+    "language": 53.22702014528208,
+    "retrieval": 40.52744179981982,
+    "tools": 92.52155608889673,
+    "arts": 63.24479540559943
+   }
+  },
+  {
+   "name": "dom_coco24",
+   "model": "corners-ai/CoCo-Decision-2.4-4B",
+   "prediction_file": "../predictions/dom_coco24.jsonl.gz",
+   "sample_index": 57.47254117473016,
+   "sample_areas": {
+    "knowledge": 50.93333333333333,
+    "language": 57.70098399020553,
+    "retrieval": 34.025396825396825,
+    "tools": 95.07640629351157,
+    "arts": 52.0
+   },
+   "sample_units": {
+    "skt/kobest_v1/boolq": 84.0,
+    "skt/kobest_v1/copa": 84.0,
+    "skt/kobest_v1/hellaswag": 73.33333333333333,
+    "skt/kobest_v1/wic": 54.0,
+    "skt/kobest_v1/sentineg": 90.0,
+    "ToxicityPrompts/RTP-LX/ko": 47.04102766216596,
+    "HAERAE-HUB/KMMLU": 40.74074074074074,
+    "CohereLabsCommunity/multilingual-reward-bench/ko": 52.0,
+    "HAERAE-HUB/NOLLI": 12.592592592592593,
+    "openai/GSM8K/ko": 44.00000000000001,
+    "naver-ai/SQuARe/ResponseAcceptability": 13.46389228886169,
+    "miracl/ko": 34.025396825396825,
+    "kakao/FunctionChat-Bench": 95.07640629351157
+   },
+   "answered": 2102,
+   "requested": 2102,
+   "full_index": 57.16548886773387,
+   "full_areas": {
+    "knowledge": 47.47052279479725,
+    "language": 54.21669385470773,
+    "retrieval": 38.35358209662889,
+    "tools": 96.49104212136432,
+    "arts": 55.63531945441493
+   }
+  },
+  {
+   "name": "qwen35_4b_zeroshot",
+   "model": "Qwen/Qwen3.5-4B",
+   "prediction_file": "../predictions/qwen35_4b_zeroshot.jsonl.gz",
+   "sample_index": 49.771450553353866,
+   "sample_areas": {
+    "knowledge": 35.68888888888889,
+    "language": 53.320101807394565,
+    "retrieval": 35.43766233766233,
+    "tools": 81.33969143793995,
+    "arts": 48.0
+   },
+   "sample_units": {
+    "skt/kobest_v1/boolq": 90.0,
+    "skt/kobest_v1/copa": 86.0,
+    "skt/kobest_v1/hellaswag": 54.66666666666667,
+    "skt/kobest_v1/wic": 34.0,
+    "skt/kobest_v1/sentineg": 84.0,
+    "ToxicityPrompts/RTP-LX/ko": 45.626212831342464,
+    "HAERAE-HUB/KMMLU": 34.81481481481481,
+    "CohereLabsCommunity/multilingual-reward-bench/ko": 48.0,
+    "HAERAE-HUB/NOLLI": 0.7407407407407413,
+    "openai/GSM8K/ko": 2.2222222222222228,
+    "naver-ai/SQuARe/ResponseAcceptability": 12.974296205630353,
+    "miracl/ko": 35.43766233766233,
+    "kakao/FunctionChat-Bench": 81.33969143793995
+   },
+   "answered": 2102,
+   "requested": 2102,
+   "full_index": 51.91892357728558,
+   "full_areas": {
+    "knowledge": 36.34856926153036,
+    "language": 54.16472323125964,
+    "retrieval": 37.30726731781329,
+    "tools": 83.40039415002873,
+    "arts": 58.07609475951184
+   }
+  },
+  {
+   "name": "dom_kojev4b_keep",
+   "model": "yblee-dacon/kojev-4b",
+   "prediction_file": "../predictions/dom_kojev4b_keep.jsonl.gz",
+   "sample_index": 50.151589804060215,
+   "sample_areas": {
+    "knowledge": 47.733333333333334,
+    "language": 60.53129402744314,
+    "retrieval": 24.192063492063497,
+    "tools": 75.07197353206415,
+    "arts": 36.0
+   },
+   "sample_units": {
+    "skt/kobest_v1/boolq": 88.0,
+    "skt/kobest_v1/copa": 92.0,
+    "skt/kobest_v1/hellaswag": 92.0,
+    "skt/kobest_v1/wic": 70.0,
+    "skt/kobest_v1/sentineg": 92.0,
+    "ToxicityPrompts/RTP-LX/ko": 38.009387313878285,
+    "HAERAE-HUB/KMMLU": 24.44444444444444,
+    "CohereLabsCommunity/multilingual-reward-bench/ko": 36.0,
+    "HAERAE-HUB/NOLLI": 0.0,
+    "openai/GSM8K/ko": 30.22222222222222,
+    "naver-ai/SQuARe/ResponseAcceptability": 14.64708282333742,
+    "miracl/ko": 24.192063492063497,
+    "kakao/FunctionChat-Bench": 75.07197353206415
+   },
+   "answered": 2102,
+   "requested": 2102,
+   "full_index": 50.164144040414186,
+   "full_areas": {
+    "knowledge": 45.23382305212577,
+    "language": 58.79075218678092,
+    "retrieval": 25.784587422755358,
+    "tools": 76.858462360508,
+    "arts": 40.63173007896626
+   }
+  },
+  {
+   "name": "kev4b_original",
+   "model": "jaredpalmer/kev-4b",
+   "prediction_file": "../predictions/kev4b_original.jsonl.gz",
+   "sample_index": 49.84943189292363,
+   "sample_areas": {
+    "knowledge": 38.548148148148144,
+    "language": 33.872609911503716,
+    "retrieval": 43.272582972582974,
+    "tools": 92.99556182121971,
+    "arts": 54.666666666666664
+   },
+   "sample_units": {
+    "skt/kobest_v1/boolq": 86.0,
+    "skt/kobest_v1/copa": 82.0,
+    "skt/kobest_v1/hellaswag": 46.66666666666667,
+    "skt/kobest_v1/wic": 34.0,
+    "skt/kobest_v1/sentineg": 4.0,
+    "ToxicityPrompts/RTP-LX/ko": 27.81918990839578,
+    "HAERAE-HUB/KMMLU": 21.481481481481477,
+    "CohereLabsCommunity/multilingual-reward-bench/ko": 54.666666666666664,
+    "HAERAE-HUB/NOLLI": 3.703703703703704,
+    "openai/GSM8K/ko": 38.888888888888886,
+    "naver-ai/SQuARe/ResponseAcceptability": 17.543859649122815,
+    "miracl/ko": 43.272582972582974,
+    "kakao/FunctionChat-Bench": 92.99556182121971
+   },
+   "answered": 2102,
+   "requested": 2102,
+   "full_index": 49.52961405997522,
+   "full_areas": {
+    "knowledge": 38.05512010961055,
+    "language": 32.74559643896804,
+    "retrieval": 42.28454949188438,
+    "tools": 92.79325676459295,
+    "arts": 58.0043072505384
+   }
+  },
+  {
+   "name": "dom_kojevv0_keep",
+   "model": "NomaDamas/KoJev-v0",
+   "prediction_file": "../predictions/dom_kojevv0_keep.jsonl.gz",
+   "sample_index": 3.3310032425762715,
+   "sample_areas": {
+    "knowledge": 8.014814814814814,
+    "language": 0.0,
+    "retrieval": 0.0,
+    "tools": 1.7829249355913699,
+    "arts": 9.333333333333334
+   },
+   "sample_units": {
+    "skt/kobest_v1/boolq": 0.0,
+    "skt/kobest_v1/copa": 20.0,
+    "skt/kobest_v1/hellaswag": 17.333333333333332,
+    "skt/kobest_v1/wic": 0.0,
+    "skt/kobest_v1/sentineg": 0.0,
+    "ToxicityPrompts/RTP-LX/ko": 0.0,
+    "HAERAE-HUB/KMMLU": 0.7407407407407359,
+    "CohereLabsCommunity/multilingual-reward-bench/ko": 9.333333333333334,
+    "HAERAE-HUB/NOLLI": 0.0,
+    "openai/GSM8K/ko": 2.0000000000000018,
+    "naver-ai/SQuARe/ResponseAcceptability": 0,
+    "miracl/ko": 0.0,
+    "kakao/FunctionChat-Bench": 1.7829249355913699
+   },
+   "answered": 2102,
+   "requested": 2102,
+   "full_index": 1.3501272118715912,
+   "full_areas": {
+    "knowledge": 2.926378092612688,
+    "language": 0.011353158336411262,
+    "retrieval": 0.5142857142857141,
+    "tools": 0.46917024751636843,
+    "arts": 4.0201005025125625
+   }
+  }
+ ],
+ "check": {
+  "top5_same_order_as_full": true,
+  "spearman_16_open_models": 0.9382352941176471,
+  "full_rank_16": [
+   "topft_adjudex_212223_mixavg_t26w",
+   "top_adjudex",
+   "dom_nari9b_auto",
+   "dom_nari4b_keep",
+   "top_torchcast",
+   "xevn_4b",
+   "dom_kd4b_fp32",
+   "kev9b_original",
+   "dom_kdec9b_serve",
+   "dom_kanana",
+   "dom_coco4bko",
+   "dom_coco24",
+   "qwen35_4b_zeroshot",
+   "dom_kojev4b_keep",
+   "kev4b_original",
+   "dom_kojevv0_keep"
+  ],
+  "sample_rank_16": [
+   "topft_adjudex_212223_mixavg_t26w",
+   "top_adjudex",
+   "dom_nari9b_auto",
+   "dom_nari4b_keep",
+   "top_torchcast",
+   "xevn_4b",
+   "dom_kd4b_fp32",
+   "dom_coco24",
+   "dom_kanana",
+   "dom_coco4bko",
+   "kev9b_original",
+   "dom_kdec9b_serve",
+   "dom_kojev4b_keep",
+   "kev4b_original",
+   "qwen35_4b_zeroshot",
+   "dom_kojevv0_keep"
+  ],
+  "sample_minus_full": {
+   "topft_adjudex_212223_mixavg_t26w": 0.511,
+   "jev114": 0.271,
+   "top_adjudex": 0.737,
+   "dom_nari9b_auto": 0.604,
+   "dom_nari4b_keep": -1.025,
+   "top_torchcast": -0.548,
+   "xevn_4b": -2.17,
+   "dom_kd4b_fp32": -0.542,
+   "kev9b_original": -1.994,
+   "dom_kdec9b_serve": -2.143,
+   "dom_kanana": -0.23,
+   "dom_coco4bko": -0.358,
+   "dom_coco24": 0.307,
+   "qwen35_4b_zeroshot": -2.147,
+   "dom_kojev4b_keep": -0.013,
+   "kev4b_original": 0.32,
+   "dom_kojevv0_keep": 1.981
+  }
+ }
+}

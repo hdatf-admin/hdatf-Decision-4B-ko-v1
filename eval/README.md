@@ -9,6 +9,10 @@
 - 시험 저장소는 Hugging Face의 bzantium/korean-jev-decision-index입니다(commit 4117674593fcf4d015fa81019de3c261e5817177).
 - 해당 저장소의 공식 `score.py`로 채점했습니다.
 
+## 표본 2,102문항
+
+표본 2,102문항으로 범용 대형 모델 3개(Claude Fable 5.2, Claude Opus 5.5, GPT-6 Astra)와 비교한 자료는 `sample2102/`에 있습니다.
+
 ## 파일
 
 `predictions/<이름>.jsonl.gz`에는 한 줄에 한 문항이 들어 있습니다.  

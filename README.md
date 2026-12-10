@@ -40,6 +40,26 @@ Rather than generating free-form text, the model evaluates a given situation and
 
 Anyone can rescore the prediction files published in `eval/` using the benchmark's official `score.py`. Jev 1.14 API outputs are not included. The benchmark has no official leaderboard, and no third-party rescoring results are available yet.
 
+### Comparison with general-purpose large models (2,102-item sample)
+
+| Model | Sample index | Full 82,452-item index | Knowledge & reasoning | Language understanding | Retrieval & classification | Tool use | Response preference |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| $\color{#D9480F}{\textsf{Claude Fable 5.2 (thinking: high)}}$ | $\color{#D9480F}{\textsf{82.68}}$ | $\color{#D9480F}{\textsf{not measured}}$ | $\color{#D9480F}{\textsf{97.59}}$ | $\color{#D9480F}{\textsf{78.04}}$ | $\color{#D9480F}{\textsf{55.63}}$ | $\color{#D9480F}{\textsf{100.00}}$ | $\color{#D9480F}{\textsf{78.67}}$ |
+| Claude Opus 5.5 (thinking: high) | 82.38 | not measured | 97.05 | 75.75 | 53.34 | 99.74 | 88.00 |
+| GPT-6 Astra (reasoning: high) | 80.71 | not measured | 97.29 | 71.62 | 51.14 | 100.00 | 85.33 |
+| **hdatf-Decision-4B-ko-v1 (this model)** | **72.53** | **72.02** | 57.81 | 71.27 | 71.03 | 99.28 | 68.00 |
+| Jev 1.14 (TypeSafe API) | 68.02 | 67.75 | 60.28 | 66.29 | 45.06 | 100.00 | 80.00 |
+
+- Scores are on a 2,102-item sample of Korean Jev Decision Index v0.2, drawn evenly from each benchmark unit (seed 142) and scored with the same function of the official `score.py`. The five area scores are sample values as well.
+- Rescoring the 16 open models on the same sample gives the same order for the top five as the full 82,452 items. This model scores 72.53 on the sample and 72.02 on the full set.
+- Across 17 models (the 16 open models and Jev 1.14), the sample score differs from the full score by 0.94 on average and 2.17 at most. The gaps among the three general-purpose models (0.30 to 1.97) fall within this range, so this sample does not rank them.
+- Claude Fable 5.2, Claude Opus 5.5 and GPT-6 Astra are general-purpose large models called through APIs. This model has 4B parameters.
+- The three models were asked 10 items per request and returned a probability for each option as JSON.
+- Claude Fable 5.2 has no answer on 10 response-preference items because the API safeguard refused the request. They are counted as wrong, as the official scoring does.
+- GPT-6 Astra was called through the codex CLI, with the system text placed before the input.
+- Measured on 2026-12-10.
+- Sample item IDs, sample scores and the rescoring code are in `eval/sample2102/`. Answer files of the three API models are not published.
+
 ## 1. 한국어 판단 성능 / Benchmark
 
 ![HDATF Benchmark Scoreboard](https://raw.githubusercontent.com/hdatf-admin/hdatf-Decision-4B-ko-v1/main/assets/scoreboard.svg)
@@ -74,6 +94,26 @@ Anyone can rescore the prediction files published in `eval/` using the benchmark
 | kojev-4b | yblee-dacon/kojev-4b | 50.16 |
 | Kev-4B | jaredpalmer/kev-4b | 49.53 |
 | KoJev-v0 | NomaDamas/KoJev-v0 | 1.35 |
+
+### 범용 대형 모델과의 비교 (표본 2,102문항)
+
+| 모델 | 표본 지수 | 전체 82,452문항 지수 | 지식과 추론 | 언어 이해 | 검색과 분류 | 도구 사용 | 응답 선호 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| $\color{#D9480F}{\textsf{Claude Fable 5.2 (thinking: high)}}$ | $\color{#D9480F}{\textsf{82.68}}$ | $\color{#D9480F}{\textsf{측정하지 않음}}$ | $\color{#D9480F}{\textsf{97.59}}$ | $\color{#D9480F}{\textsf{78.04}}$ | $\color{#D9480F}{\textsf{55.63}}$ | $\color{#D9480F}{\textsf{100.00}}$ | $\color{#D9480F}{\textsf{78.67}}$ |
+| Claude Opus 5.5 (thinking: high) | 82.38 | 측정하지 않음 | 97.05 | 75.75 | 53.34 | 99.74 | 88.00 |
+| GPT-6 Astra (reasoning: high) | 80.71 | 측정하지 않음 | 97.29 | 71.62 | 51.14 | 100.00 | 85.33 |
+| **hdatf-Decision-4B-ko-v1 (Ours)** | **72.53** | **72.02** | 57.81 | 71.27 | 71.03 | 99.28 | 68.00 |
+| Jev 1.14 (TypeSafe API) | 68.02 | 67.75 | 60.28 | 66.29 | 45.06 | 100.00 | 80.00 |
+
+- 표의 값은 Korean Jev Decision Index v0.2에서 뽑은 표본 2,102문항의 점수입니다. 시험 단위마다 고르게 표본을 뽑았으며(seed 142), 공식 `score.py`의 동일한 함수로 채점했습니다. 영역 5개의 점수도 표본 기준입니다.
+- 같은 표본으로 공개 모델 16개를 다시 채점했을 때 상위 5개 모델의 순서는 전체 82,452문항 결과와 같습니다. 이 모델의 점수는 표본에서 72.53점, 전체에서 72.02점입니다.
+- 공개 모델 16개와 Jev 1.14를 포함한 모델 17개에서 표본 점수와 전체 점수의 차이는 평균 0.94, 최대 2.17입니다. 범용 대형 모델 3개 사이의 차이(0.30에서 1.97)도 이 범위 안에 있으므로, 이 표본만으로는 세 모델의 순위를 가릴 수 없습니다.
+- Claude Fable 5.2, Claude Opus 5.5, GPT-6 Astra는 API로 호출한 범용 대형 모델입니다. 이 모델은 4B 크기입니다.
+- 세 모델에 10문항씩 묶어 질문하고, 보기별 확률을 JSON으로 받았습니다.
+- Claude Fable 5.2는 응답 선호 10문항에서 API 안전 장치가 요청을 거절해 답을 받지 못했습니다. 공식 채점 방식에 따라 오답으로 처리했습니다.
+- GPT-6 Astra는 codex CLI로 호출했고, 입력 앞에 system 글을 붙였습니다.
+- 측정일은 2026-12-10입니다.
+- 표본 문항 ID와 표본 채점 결과, 재채점 코드는 `eval/sample2102/`에 있습니다. 세 API 모델의 답안 파일은 공개하지 않습니다.
 
 ### 통계적 유의성 / Statistical Significance
 
